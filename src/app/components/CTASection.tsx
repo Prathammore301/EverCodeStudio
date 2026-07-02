@@ -1,0 +1,139 @@
+import { motion } from "motion/react";
+import { ArrowRight, MessageSquare } from "lucide-react";
+
+interface CTASectionProps {
+  onNavigateContact?: () => void;
+}
+
+export function CTASection({ onNavigateContact }: CTASectionProps) {
+  return (
+    <section id="contact" className="py-24 px-6">
+      <div className="container mx-auto max-w-5xl">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="relative rounded-3xl overflow-hidden"
+          style={{ padding: "3px", background: "linear-gradient(135deg, #00D4FF, #2563EB, #7C3AED, #EC4899, #F97316)" }}
+        >
+          <div
+            className="relative rounded-[22px] p-12 lg:p-20 overflow-hidden"
+            style={{ background: "linear-gradient(145deg, #fafbff 0%, #f5f0ff 40%, #fff5f8 70%, #fffaf0 100%)" }}
+          >
+            {/* Grid */}
+            <div
+              className="absolute inset-0 opacity-[0.18] pointer-events-none"
+              style={{
+                backgroundImage: "linear-gradient(rgba(124,58,237,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.15) 1px, transparent 1px)",
+                backgroundSize: "40px 40px",
+              }}
+            />
+            {/* Glows */}
+            <div
+              className="absolute top-0 left-1/4 w-96 h-48 opacity-22 pointer-events-none"
+              style={{ background: "radial-gradient(ellipse, #00D4FF, transparent 70%)", filter: "blur(40px)" }}
+            />
+            <div
+              className="absolute bottom-0 right-1/4 w-96 h-48 opacity-18 pointer-events-none"
+              style={{ background: "radial-gradient(ellipse, #F97316, transparent 70%)", filter: "blur(40px)" }}
+            />
+
+            <div className="relative z-10 flex flex-col items-center text-center gap-8">
+              {/* Badge */}
+              <div
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm"
+                style={{ background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)" }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full animate-pulse"
+                  style={{ background: "linear-gradient(135deg, #00D4FF, #7C3AED)" }}
+                />
+                <span
+                  style={{
+                    background: "linear-gradient(90deg, #7C3AED, #EC4899)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                  className="font-medium"
+                >
+                  Available for new projects
+                </span>
+              </div>
+
+              <h2
+                className="text-4xl lg:text-6xl text-[#0D0E15] max-w-3xl leading-tight tracking-tight"
+                style={{ fontWeight: 800 }}
+              >
+                Ready to Build
+                <br />
+                <span
+                  style={{
+                    background: "linear-gradient(135deg, #00D4FF 0%, #2563EB 35%, #7C3AED 65%, #EC4899 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  Something Great?
+                </span>
+              </h2>
+
+              <p className="text-lg text-[#0D0E15]/55 max-w-xl leading-relaxed">
+                Let's turn your vision into a high-performance digital product.
+                Book a free discovery call — no commitment required.
+              </p>
+
+              <div className="flex flex-wrap gap-4 justify-center">
+                <motion.button
+                  onClick={onNavigateContact}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="group relative inline-flex items-center gap-2.5 px-8 py-4 text-base font-semibold text-white rounded-xl overflow-hidden focus:outline-none"
+                  style={{
+                    background: "linear-gradient(135deg, #00D4FF 0%, #2563EB 35%, #7C3AED 65%, #EC4899 100%)",
+                    boxShadow: "0 8px 32px rgba(124,58,237,0.4), 0 1px 0 rgba(255,255,255,0.2) inset",
+                  }}
+                >
+                  <motion.div
+                    className="absolute inset-0 pointer-events-none"
+                    initial={{ x: "-100%", opacity: 0 }}
+                    whileHover={{ x: "100%", opacity: 1 }}
+                    transition={{ duration: 0.45 }}
+                    style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)", width: "60%" }}
+                  />
+                  <span className="relative z-10">Start Your Project</span>
+                  <ArrowRight size={17} className="relative z-10 group-hover:translate-x-1 transition-transform duration-200" />
+                </motion.button>
+
+                <motion.button
+                  onClick={onNavigateContact}
+                  whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.8)" }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center gap-2.5 px-8 py-4 text-base font-medium text-[#0D0E15] rounded-xl transition-all duration-200 focus:outline-none"
+                  style={{ border: "1.5px solid rgba(13,14,21,0.15)", background: "rgba(255,255,255,0.5)", backdropFilter: "blur(8px)" }}
+                >
+                  <MessageSquare size={18} className="opacity-60" />
+                  <span>Book a Discovery Call</span>
+                </motion.button>
+              </div>
+
+              {/* Trust strip */}
+              <div className="flex flex-wrap gap-8 justify-center text-sm text-[#0D0E15]/42 mt-2">
+                {[
+                  { dot: "#00D4FF", text: "hello@evercodestudio.com" },
+                  { dot: "#7C3AED", text: "Free 30-min consultation" },
+                  { dot: "#F97316", text: "Response within 24h" },
+                ].map(({ dot, text }) => (
+                  <div key={text} className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full" style={{ background: dot }} />
+                    {text}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
