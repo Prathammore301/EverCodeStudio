@@ -1,7 +1,3 @@
-export interface ServiceFeature {
-  label: string;
-}
-
 export interface ServiceItem {
   id: string;
   title: string;
@@ -10,18 +6,33 @@ export interface ServiceItem {
   features: string[];
   accent: string;
   accent2: string;
-  iconType: "erp" | "software" | "web" | "shopify" | "wordpress" | "api" |
-            "brand" | "uiux" | "logo" | "social" | "poster" | "video" | "motion";
+  iconType:
+    | "erp"
+    | "software"
+    | "saas"
+    | "pos"
+    | "webapp"
+    | "website"
+    | "shopify"
+    | "api"
+    | "maintenance";
   featured?: boolean;
 }
 
-export const DEV_SERVICES: ServiceItem[] = [
+export const SOFTWARE_SERVICES: ServiceItem[] = [
   {
     id: "erp",
-    title: "Custom ERP Systems",
-    tagline: "Enterprise intelligence, engineered from scratch",
-    description: "End-to-end ERP platforms that unify operations, finance, inventory, HR, and supply chain into one intelligent system tailored to your exact workflows.",
-    features: ["Multi-module architecture", "Real-time dashboards & KPIs", "Role-based access control", "Third-party integrations", "Scalable cloud deployment"],
+    title: "Enterprise ERP Development",
+    tagline: "One system for operations, finance, and reporting",
+    description:
+      "Custom ERP platforms that connect inventory, billing, HR, procurement, and management reporting — built around how your business actually runs.",
+    features: [
+      "Module-based architecture",
+      "Role-based access & audit logs",
+      "Real-time dashboards",
+      "Third-party integrations",
+      "Deployment & handover documentation",
+    ],
     accent: "#00D4FF",
     accent2: "#2563EB",
     iconType: "erp",
@@ -29,144 +40,169 @@ export const DEV_SERVICES: ServiceItem[] = [
   },
   {
     id: "software",
-    title: "Custom Software",
-    tagline: "Bespoke applications built to scale",
-    description: "Full-stack web and mobile applications engineered to solve unique business problems — from MVPs to production-grade platforms.",
-    features: ["Agile development sprints", "REST & GraphQL APIs", "CI/CD pipeline setup", "Performance optimisation"],
+    title: "Custom Software Development",
+    tagline: "Purpose-built applications for specific workflows",
+    description:
+      "Web and internal tools engineered for your processes — from operational dashboards to client portals and workflow automation.",
+    features: [
+      "Requirements & scoping workshops",
+      "Clean, documented codebase",
+      "Staging & production environments",
+      "Admin panels & reporting",
+    ],
     accent: "#7C3AED",
     accent2: "#2563EB",
     iconType: "software",
   },
   {
-    id: "web",
-    title: "Web Applications",
-    tagline: "Fast, accessible, modern web experiences",
-    description: "SEO-optimised, Core Web Vitals–perfect websites and web apps using React, Next.js, and the modern stack.",
-    features: ["Next.js / React architecture", "SSR & SSG rendering", "Animation & microinteractions", "CMS integration"],
+    id: "saas",
+    title: "SaaS Product Development",
+    tagline: "Multi-tenant products built to scale",
+    description:
+      "Subscription-ready SaaS platforms with authentication, billing hooks, tenant isolation, and infrastructure suited for long-term growth.",
+    features: [
+      "User & subscription management",
+      "API-first architecture",
+      "Analytics & usage tracking",
+      "Cloud deployment setup",
+    ],
+    accent: "#2563EB",
+    accent2: "#7C3AED",
+    iconType: "saas",
+    featured: true,
+  },
+  {
+    id: "pos",
+    title: "Restaurant POS Systems",
+    tagline: "Billing, kitchen flow, and outlet management",
+    description:
+      "Tablet-first POS software for restaurants — table billing, KOT, kitchen display, inventory, GST billing, and branch-level reporting.",
+    features: [
+      "Billing & KOT workflow",
+      "Kitchen order display",
+      "Inventory & daily reports",
+      "Multi-branch management",
+    ],
+    accent: "#EC4899",
+    accent2: "#F97316",
+    iconType: "pos",
+  },
+  {
+    id: "webapp",
+    title: "Web Application Development",
+    tagline: "Secure, fast applications for daily business use",
+    description:
+      "Production web applications using React and Next.js — structured for performance, maintainability, and future feature expansion.",
+    features: [
+      "React / Next.js frontends",
+      "REST API integration",
+      "Authentication & permissions",
+      "Performance-focused builds",
+    ],
     accent: "#2563EB",
     accent2: "#00D4FF",
-    iconType: "web",
+    iconType: "webapp",
+  },
+  {
+    id: "website",
+    title: "Business Website Development",
+    tagline: "Professional sites that support sales and trust",
+    description:
+      "Corporate and marketing websites with clear structure, fast load times, contact flows, and content sections your team can maintain.",
+    features: [
+      "Responsive layouts",
+      "SEO-ready page structure",
+      "Contact & lead capture forms",
+      "CMS or static deployment",
+    ],
+    accent: "#7C3AED",
+    accent2: "#EC4899",
+    iconType: "website",
   },
   {
     id: "shopify",
     title: "Shopify Development",
-    tagline: "High-converting stores that sell",
-    description: "Custom Shopify 2.0 themes, private apps, and deep integrations designed to maximise conversion rates and average order value.",
-    features: ["Custom Liquid themes", "Shopify App development", "Checkout extensions", "Analytics & A/B testing"],
+    tagline: "Custom storefronts and Shopify integrations",
+    description:
+      "Shopify theme customization, checkout improvements, and app integrations for brands that need a reliable e-commerce foundation.",
+    features: [
+      "Custom Shopify themes",
+      "Product & collection setup",
+      "Payment & shipping configuration",
+      "Conversion-focused layouts",
+    ],
     accent: "#22C55E",
     accent2: "#16A34A",
     iconType: "shopify",
   },
   {
-    id: "wordpress",
-    title: "WordPress Development",
-    tagline: "Powerful CMS-driven platforms",
-    description: "Custom WordPress themes, Gutenberg blocks, and WooCommerce stores — performant, secure, and editor-friendly.",
-    features: ["Custom block editor (Gutenberg)", "WooCommerce stores", "Performance hardening", "Headless WordPress / REST"],
-    accent: "#2563EB",
-    accent2: "#7C3AED",
-    iconType: "wordpress",
-  },
-  {
     id: "api",
-    title: "API Integration",
-    tagline: "Connect everything, seamlessly",
-    description: "Design, build, and integrate RESTful and GraphQL APIs that bridge your internal systems with third-party services.",
-    features: ["OpenAPI / Swagger docs", "OAuth 2.0 & JWT auth", "Webhook management", "Rate limiting & monitoring"],
+    title: "API Development & Integration",
+    tagline: "Connect systems without manual work",
+    description:
+      "REST APIs, webhooks, and integrations between your software, payment gateways, CRMs, and third-party platforms.",
+    features: [
+      "API design & documentation",
+      "Authentication & security",
+      "Webhook & sync workflows",
+      "Error handling & monitoring",
+    ],
     accent: "#F97316",
     accent2: "#FBBF24",
     iconType: "api",
   },
+  {
+    id: "maintenance",
+    title: "Software Maintenance & Support",
+    tagline: "Keep production systems stable after launch",
+    description:
+      "Ongoing bug fixes, security updates, server monitoring, and small feature improvements for software we build or inherit.",
+    features: [
+      "Bug fixes & patch releases",
+      "Security & dependency updates",
+      "Uptime & backup checks",
+      "Monthly support reporting",
+    ],
+    accent: "#00D4FF",
+    accent2: "#7C3AED",
+    iconType: "maintenance",
+  },
 ];
 
-export const CREATIVE_SERVICES: ServiceItem[] = [
-  {
-    id: "brand",
-    title: "Brand Identity",
-    tagline: "Strategy-driven brands that endure",
-    description: "Full brand systems — positioning, visual identity, tone of voice, and guidelines — that make your business impossible to forget.",
-    features: ["Brand strategy & positioning", "Visual identity system", "Brand guidelines (180+ pages)", "Motion identity"],
-    accent: "#7C3AED",
-    accent2: "#EC4899",
-    iconType: "brand",
-    featured: true,
-  },
-  {
-    id: "uiux",
-    title: "UI/UX Design",
-    tagline: "Interfaces users genuinely love",
-    description: "Research-led product design — user flows, wireframes, interactive Figma prototypes, and design systems built to component-level precision.",
-    features: ["User research & interviews", "Information architecture", "Interactive Figma prototypes", "Design system components"],
-    accent: "#2563EB",
-    accent2: "#7C3AED",
-    iconType: "uiux",
-  },
-  {
-    id: "logo",
-    title: "Logo Design",
-    tagline: "Marks that mean something",
-    description: "Thoughtfully crafted logos — primary, wordmark, monogram, and animated variants — that represent your brand's core essence.",
-    features: ["3–5 concept directions", "All format exports (SVG, PNG, PDF)", "Dark & light variants", "Brand colour palette"],
-    accent: "#F97316",
-    accent2: "#FBBF24",
-    iconType: "logo",
-  },
-  {
-    id: "social",
-    title: "Social Media Design",
-    tagline: "Consistent presence that converts",
-    description: "Branded templates, reel covers, carousels, and animated stories designed to maintain a premium social presence and grow your audience.",
-    features: ["Monthly content calendar", "Reel & carousel design", "Copywriting & captions", "Analytics reporting"],
-    accent: "#EC4899",
-    accent2: "#F97316",
-    iconType: "social",
-  },
-  {
-    id: "poster",
-    title: "Poster & Print Design",
-    tagline: "Print that commands attention",
-    description: "Event posters, marketing materials, and large-format print assets designed with the same precision as digital work.",
-    features: ["Print-ready CMYK files", "Large format (up to 10m)", "Event & promo posters", "Brand-consistent layouts"],
-    accent: "#FBBF24",
-    accent2: "#F97316",
-    iconType: "poster",
-  },
-  {
-    id: "video",
-    title: "Video Editing",
-    tagline: "Stories told through motion",
-    description: "Brand films, product demos, social reels, and motion graphics — colour-graded and sound-designed to perfection.",
-    features: ["Colour grading (DaVinci)", "Sound design & mixing", "Subtitle & caption burn-in", "Multi-platform exports"],
-    accent: "#F97316",
-    accent2: "#EC4899",
-    iconType: "video",
-  },
-  {
-    id: "motion",
-    title: "Motion Graphics",
-    tagline: "Animation that elevates brands",
-    description: "Logo animations, kinetic type, UI transitions, and full motion graphic packages for digital and broadcast use.",
-    features: ["After Effects animation", "Lottie / GSAP exports", "Brand motion guidelines", "Social-format variations"],
-    accent: "#7C3AED",
-    accent2: "#00D4FF",
-    iconType: "motion",
-    featured: true,
-  },
-];
+/** @deprecated Use SOFTWARE_SERVICES */
+export const DEV_SERVICES = SOFTWARE_SERVICES;
 
 export interface TechItem {
   name: string;
   color: string;
-  icon: "react" | "nextjs" | "nodejs" | "laravel" | "shopify" | "wordpress" | "figma" | "github";
+  icon:
+    | "react"
+    | "nextjs"
+    | "typescript"
+    | "nodejs"
+    | "laravel"
+    | "shopify"
+    | "wordpress"
+    | "mysql"
+    | "api"
+    | "github"
+    | "docker"
+    | "vercel"
+    | "cloudflare";
 }
 
 export const TECH_STACK: TechItem[] = [
-  { name: "React",     color: "#61DAFB", icon: "react"     },
-  { name: "Next.js",   color: "#000000", icon: "nextjs"    },
-  { name: "Node.js",   color: "#339933", icon: "nodejs"    },
-  { name: "Laravel",   color: "#FF2D20", icon: "laravel"   },
-  { name: "Shopify",   color: "#96BF48", icon: "shopify"   },
+  { name: "React", color: "#61DAFB", icon: "react" },
+  { name: "Next.js", color: "#000000", icon: "nextjs" },
+  { name: "TypeScript", color: "#3178C6", icon: "typescript" },
+  { name: "Node.js", color: "#339933", icon: "nodejs" },
+  { name: "Laravel", color: "#FF2D20", icon: "laravel" },
+  { name: "Shopify", color: "#96BF48", icon: "shopify" },
   { name: "WordPress", color: "#21759B", icon: "wordpress" },
-  { name: "Figma",     color: "#F24E1E", icon: "figma"     },
-  { name: "GitHub",    color: "#181717", icon: "github"    },
+  { name: "MySQL", color: "#4479A1", icon: "mysql" },
+  { name: "REST APIs", color: "#F97316", icon: "api" },
+  { name: "GitHub", color: "#181717", icon: "github" },
+  { name: "Docker", color: "#2496ED", icon: "docker" },
+  { name: "Vercel", color: "#000000", icon: "vercel" },
+  { name: "Cloudflare", color: "#F38020", icon: "cloudflare" },
 ];

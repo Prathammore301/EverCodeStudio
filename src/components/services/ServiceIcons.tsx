@@ -291,23 +291,27 @@ export function MotionIcon({ accent, accent2, size }: IconProps) {
   );
 }
 
-type IconType = "erp" | "software" | "web" | "shopify" | "wordpress" | "api" |
-               "brand" | "uiux" | "logo" | "social" | "poster" | "video" | "motion";
+type IconType =
+  | "erp"
+  | "software"
+  | "saas"
+  | "pos"
+  | "webapp"
+  | "website"
+  | "shopify"
+  | "api"
+  | "maintenance";
 
 const ICON_MAP: Record<IconType, React.ComponentType<IconProps>> = {
   erp: ERPIcon,
   software: SoftwareIcon,
-  web: WebIcon,
+  saas: SoftwareIcon,
+  pos: ERPIcon,
+  webapp: WebIcon,
+  website: WebIcon,
   shopify: ShopifyIcon,
-  wordpress: WordPressIcon,
   api: APIIcon,
-  brand: BrandIcon,
-  uiux: UIUXIcon,
-  logo: LogoIcon,
-  social: SocialIcon,
-  poster: PosterIcon,
-  video: VideoIcon,
-  motion: MotionIcon,
+  maintenance: APIIcon,
 };
 
 import React from "react";

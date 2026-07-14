@@ -2,34 +2,35 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
+import { glassSurface } from "@/constants/polish";
 
 const stats = [
   {
-    value: 15,
+    value: 9,
     suffix: "+",
     label: "Projects Delivered",
-    sub: "And counting",
+    sub: "Production deployments",
     gradient: ["#00D4FF", "#2563EB"],
   },
   {
-    value: 8,
-    suffix: "+",
-    label: "Happy Clients",
-    sub: "Worldwide",
+    value: 4,
+    suffix: "",
+    label: "Business Solutions",
+    sub: "ERP, POS, SaaS & Web",
     gradient: ["#7C3AED", "#EC4899"],
-  },
-  {
-    value: 3,
-    suffix: "+",
-    label: "Years Experience",
-    sub: "Combined expertise",
-    gradient: ["#F97316", "#FBBF24"],
   },
   {
     value: 100,
     suffix: "%",
-    label: "Custom Solutions",
-    sub: "Zero templates",
+    label: "Custom Development",
+    sub: "No template resale",
+    gradient: ["#F97316", "#FBBF24"],
+  },
+  {
+    value: 24,
+    suffix: "h",
+    label: "Average Initial Response",
+    sub: "Business days",
     gradient: ["#EC4899", "#7C3AED"],
   },
 ];
@@ -72,17 +73,14 @@ export function Stats() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 px-6" ref={ref}>
+    <section className="section-padding" ref={ref}>
       <div className="container mx-auto max-w-7xl">
         {/* Glass card wrapper */}
         <div
-          className="relative rounded-3xl p-10 lg:p-16 overflow-hidden"
-          style={{
-            background: "linear-gradient(145deg, #ffffff 0%, #f9f5ff 50%, #f0f8ff 100%)",
-            border: "1px solid rgba(0,0,0,0.06)",
-            boxShadow: "0 20px 72px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.9) inset",
-          }}
+          className="relative overflow-hidden rounded-3xl p-10 lg:p-16"
+          style={glassSurface({ elevated: true, opacity: 0.82 })}
         >
+          <div className="glass-inner-highlight rounded-3xl" aria-hidden />
           {/* Subtle grid overlay */}
           <div
             className="absolute inset-0 pointer-events-none opacity-[0.28] rounded-3xl"
@@ -126,16 +124,16 @@ export function Stats() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                Numbers That Speak
+                Company Metrics
               </p>
               <h2
                 className="text-4xl lg:text-5xl text-[#0D0E15] tracking-tight"
                 style={{ fontWeight: 800 }}
               >
-                Real Results, Real Numbers
+                Delivery You Can Measure
               </h2>
-              <p className="text-[#0D0E15]/48 mt-4 text-base">
-                Every number is earned — no rounding up.
+              <p className="mt-4 text-base text-[#0D0E15]/48">
+                Real project counts and response standards — no inflated claims.
               </p>
             </motion.div>
 

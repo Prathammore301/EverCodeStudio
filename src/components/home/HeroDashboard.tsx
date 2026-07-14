@@ -149,8 +149,8 @@ function DashboardWindow() {
           {/* Header row */}
           <div className="flex items-center justify-between">
             <div>
-              <p style={{ fontSize: 13, fontWeight: 700, color: "#0D0E15" }}>Business Dashboard</p>
-              <p style={{ fontSize: 9, color: "rgba(13,14,21,0.4)" }}>Overview · July 2025</p>
+              <p style={{ fontSize: 13, fontWeight: 700, color: "#0D0E15" }}>ERP Dashboard</p>
+              <p style={{ fontSize: 9, color: "rgba(13,14,21,0.4)" }}>Sample view · Evercode Studio</p>
             </div>
             <div className="flex items-center gap-2">
               <div className="px-2 py-1 rounded-lg" style={{ background: "rgba(0,0,0,0.05)", fontSize: 9, color: "rgba(13,14,21,0.5)" }}>
@@ -167,10 +167,10 @@ function DashboardWindow() {
 
           {/* KPI row */}
           <div className="grid grid-cols-4 gap-2">
-            <KPI label="Revenue"   value="₹48.2L" delta="↑ 23.4%"  color="#00D4FF" />
-            <KPI label="Orders"    value="1,842"   delta="↑ 18.1%"  color="#7C3AED" />
-            <KPI label="Customers" value="394"      delta="↑ 9.2%"   color="#EC4899" />
-            <KPI label="Expenses"  value="₹12.8L" delta="↓ 4.6%"   color="#F97316" />
+            <KPI label="Revenue"   value="—" delta="Module"  color="#00D4FF" />
+            <KPI label="Orders"    value="—"   delta="Module"  color="#7C3AED" />
+            <KPI label="Inventory" value="—"      delta="Module"   color="#EC4899" />
+            <KPI label="Reports"  value="—" delta="Module"   color="#F97316" />
           </div>
 
           {/* Chart + table row */}
@@ -207,11 +207,11 @@ function DashboardWindow() {
             >
               <p style={{ fontSize: 10, fontWeight: 700, color: "#0D0E15" }}>Recent Transactions</p>
               <div className="flex flex-col gap-0.5">
-                <TableRow name="Apex Corp"     amount="₹84,000" status="Paid"    color="#00D4FF" />
-                <TableRow name="Nexus Retail"  amount="₹51,200" status="Pending" color="#7C3AED" />
-                <TableRow name="Helios Group"  amount="₹1,28,000" status="Paid"  color="#EC4899" />
-                <TableRow name="Verde Foods"   amount="₹36,500" status="Overdue" color="#F97316" />
-                <TableRow name="BuildCore Ltd" amount="₹95,400" status="Paid"    color="#22C55E" />
+                <TableRow name="Sales"     amount="Module" status="Paid"    color="#00D4FF" />
+                <TableRow name="Procurement"  amount="Module" status="Pending" color="#7C3AED" />
+                <TableRow name="Finance"  amount="Module" status="Paid"  color="#EC4899" />
+                <TableRow name="Inventory"   amount="Module" status="Paid" color="#F97316" />
+                <TableRow name="Reports" amount="Module" status="Paid"    color="#22C55E" />
               </div>
             </div>
           </div>
@@ -277,10 +277,10 @@ export function HeroDashboard() {
       />
 
       {/* Floating stat cards */}
-      <FloatCard value="₹2.4Cr"   label="Revenue this year" icon="📈" color="#00D4FF" delay={0}   xPos="-10%" yPos="8%"  />
-      <FloatCard value="98.7%"    label="System uptime"      icon="⚡" color="#22C55E" delay={1.2} xPos="65%" yPos="-5%" />
-      <FloatCard value="1,240+"   label="Active users today"  icon="👥" color="#7C3AED" delay={0.6} xPos="-8%" yPos="72%" />
-      <FloatCard value="< 0.3s"   label="Avg. response time"  icon="🚀" color="#EC4899" delay={1.8} xPos="60%" yPos="88%" />
+      <FloatCard value="ERP"   label="Unified operations" icon="📊" color="#00D4FF" delay={0}   xPos="-10%" yPos="8%"  />
+      <FloatCard value="POS"    label="Outlet billing"      icon="🧾" color="#22C55E" delay={1.2} xPos="65%" yPos="-5%" />
+      <FloatCard value="SaaS"   label="Multi-tenant apps"  icon="☁️" color="#7C3AED" delay={0.6} xPos="-8%" yPos="72%" />
+      <FloatCard value="API"   label="System integrations"  icon="🔗" color="#EC4899" delay={1.8} xPos="60%" yPos="88%" />
 
       {/* Dashboard window */}
       <div className="relative z-[5] ml-[8%] mr-[2%]">

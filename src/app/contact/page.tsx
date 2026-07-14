@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Contact Evercode Studio for ERP development, custom software, web projects, and creative services. Based in Vadodara, India — remote worldwide.",
+    "Contact Evercode Studio for ERP development, SaaS platforms, POS systems, and business web applications. Based in Vadodara, India — remote worldwide.",
   path: "/contact",
 });
 
@@ -17,3 +17,4 @@ export default function ContactRoutePage() {
     </main>
   );
 }
+  

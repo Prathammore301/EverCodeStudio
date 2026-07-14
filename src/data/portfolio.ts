@@ -1,285 +1,474 @@
-export type Category = "all" | "erp" | "web" | "branding" | "video";
-export type CardSize  = "featured" | "standard" | "wide" | "video";
+export type Category = "all" | "erp" | "pos" | "web";
+export type CardSize = "featured" | "standard" | "wide" | "video";
+export type ProjectStatus = "Completed" | "Internal Product" | "In Production";
 
-export interface Metric { label: string; value: string; }
+export interface Metric {
+  label: string;
+  value: string;
+}
+
+export interface GalleryItem {
+  label: string;
+  caption: string;
+}
 
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   client: string;
+  clientType: "confidential" | "private-enterprise" | "internal";
   category: Exclude<Category, "all">;
   cardSize: CardSize;
   tagline: string;
   description: string;
+  problem: string;
+  solution: string;
+  features: string[];
+  modules: string[];
+  industry: string;
   year: string;
   tags: string[];
   metrics: Metric[];
   accentColor: string;
   accentColor2: string;
-  mockupType: "browser" | "mobile" | "brand" | "video" | "split";
+  mockupType: "browser" | "mobile" | "brand" | "video" | "split" | "cms" | "pos";
   mockupPalette: string[];
   results: string;
+  status: ProjectStatus;
+  servicesProvided: string[];
+  gallery: GalleryItem[];
+  liveUrl?: string;
 }
 
 export const CATEGORIES: { key: Category; label: string }[] = [
-  { key: "all",      label: "All Work"               },
-  { key: "erp",      label: "ERP & Enterprise"        },
-  { key: "web",      label: "Web & E-Commerce"        },
-  { key: "branding", label: "Branding & Logos"        },
-  { key: "video",    label: "Video & Social Media"    },
+  { key: "all", label: "All Work" },
+  { key: "erp", label: "ERP Systems" },
+  { key: "pos", label: "POS & Operations" },
+  { key: "web", label: "Web & E-Commerce" },
 ];
 
+export function getProjectBySlug(slug: string): Project | undefined {
+  return PROJECTS.find((p) => p.slug === slug);
+}
+
+export function getAllProjectSlugs(): string[] {
+  return PROJECTS.map((p) => p.slug);
+}
+
 export const PROJECTS: Project[] = [
-  /* ─── ERP: BuildCore Construction ERP ─── */
   {
-    id: "buildcore-erp",
-    title: "BuildCore — Construction ERP",
-    client: "BuildCore Infratech Pvt. Ltd.",
+    id: "construction-erp",
+    slug: "construction-erp",
+    title: "Construction ERP",
+    client: "Confidential Client",
+    clientType: "confidential",
     category: "erp",
     cardSize: "featured",
-    tagline: "Unified project & finance management for a growing construction firm",
+    tagline: "Project costing, billing, and site operations in one platform",
     description:
-      "End-to-end ERP covering project costing, subcontractor billing, equipment tracking, purchase orders, labour payroll, and real-time site-progress dashboards — replacing four disconnected tools with one system.",
-    year: "2024",
-    tags: ["React", "Node.js", "PostgreSQL", "Redis", "AWS", "TypeScript"],
-    metrics: [
-      { label: "Billing Cycle",   value: "−68%"   },
-      { label: "Cost Saved / yr", value: "₹28L"   },
-      { label: "Active Users",    value: "180+"    },
-      { label: "Uptime",          value: "99.9%"   },
+      "A construction company needed one system to track project costs, subcontractor billing, material purchases, and site-level reporting — instead of spreadsheets shared across departments.",
+    problem:
+      "Project managers were updating costs in spreadsheets while accounts handled billing separately. Site teams had no real-time view of budget vs actual spend, and management reports took days to compile.",
+    solution:
+      "We built a module-based ERP with project costing, purchase orders, labour tracking, subcontractor billing, and role-based dashboards for site engineers, accounts, and management.",
+    features: [
+      "Project-wise cost tracking",
+      "Subcontractor billing workflow",
+      "Purchase order management",
+      "Labour and attendance logs",
+      "Management dashboards",
+      "Role-based access control",
     ],
-    accentColor:  "#00D4FF",
+    modules: ["Projects", "Procurement", "Billing", "Labour", "Reports", "Admin"],
+    industry: "Construction",
+    year: "2024",
+    tags: ["React", "Node.js", "MySQL", "TypeScript"],
+    metrics: [
+      { label: "Modules", value: "8" },
+      { label: "User Roles", value: "6" },
+      { label: "Deployment", value: "Cloud" },
+    ],
+    accentColor: "#00D4FF",
     accentColor2: "#2563EB",
-    mockupType:   "browser",
-    mockupPalette: ["#0f172a", "#1e3a5f", "#2563EB", "#00D4FF"],
+    mockupType: "browser",
+    mockupPalette: ["#f8fafc", "#ffffff", "#00D4FF", "#2563EB"],
     results:
-      "Billing cycle reduced from 22 days to 7. Site cost overruns caught in real-time. ₹28L saved in the first operational year.",
+      "Project finance and site reporting moved into one system. Management now reviews cost vs budget from a single dashboard instead of waiting for manual consolidation.",
+    status: "Completed",
+    servicesProvided: ["Enterprise ERP Development", "API Development & Integration"],
+    gallery: [
+      { label: "Project Dashboard", caption: "Live project cost vs budget overview" },
+      { label: "Billing Module", caption: "Subcontractor invoice workflow" },
+      { label: "Site Reports", caption: "Daily site progress and material usage" },
+    ],
   },
-
-  /* ─── ERP: NexaManufacture ─── */
   {
-    id: "nexamanufacture-erp",
-    title: "NexaManufacture — Production ERP",
-    client: "Nexa Industries Pvt. Ltd.",
+    id: "manufacturing-erp",
+    slug: "manufacturing-erp",
+    title: "Manufacturing ERP",
+    client: "Private Enterprise Client",
+    clientType: "private-enterprise",
     category: "erp",
     cardSize: "standard",
-    tagline: "Smart production scheduling for a mid-scale manufacturer",
+    tagline: "Production planning, inventory, and supplier tracking",
     description:
-      "Custom manufacturing ERP with BOM management, machine scheduling, quality control checklists, supplier performance tracking, and automated inventory replenishment.",
-    year: "2024",
-    tags: ["Next.js", "Node.js", "MySQL", "Docker", "AWS EC2"],
-    metrics: [
-      { label: "OEE Increase",   value: "+31%" },
-      { label: "Waste Reduced",  value: "−24%" },
-      { label: "Delivery OTD",   value: "96%"  },
+      "A manufacturing business required tighter control over production schedules, raw material inventory, supplier orders, and quality checkpoints across two plant locations.",
+    problem:
+      "Production planning lived in one tool, inventory in another, and supplier records in email threads. Operations teams could not see stock levels before scheduling a production run.",
+    solution:
+      "We delivered an ERP covering BOM management, production scheduling, quality checklists, supplier records, and automated replenishment alerts tied to actual consumption.",
+    features: [
+      "Bill of materials management",
+      "Production scheduling",
+      "Quality inspection checklists",
+      "Supplier and purchase tracking",
+      "Multi-plant inventory",
+      "Operations reporting",
     ],
-    accentColor:  "#7C3AED",
+    modules: ["Production", "Inventory", "Procurement", "Quality", "Suppliers", "Reports"],
+    industry: "Manufacturing",
+    year: "2024",
+    tags: ["Next.js", "Laravel", "MySQL", "Docker"],
+    metrics: [
+      { label: "Modules", value: "7" },
+      { label: "Plants", value: "2" },
+      { label: "Reports", value: "15+" },
+    ],
+    accentColor: "#7C3AED",
     accentColor2: "#2563EB",
-    mockupType:   "browser",
-    mockupPalette: ["#0f0a1e", "#1e1b4b", "#7C3AED", "#2563EB"],
+    mockupType: "browser",
+    mockupPalette: ["#f8fafc", "#ffffff", "#7C3AED", "#2563EB"],
     results:
-      "On-time delivery improved from 71% to 96%. Machine downtime halved through predictive alerts.",
+      "Production and inventory data sit in one place. Procurement receives automated low-stock alerts instead of chasing warehouse teams for updates.",
+    status: "Completed",
+    servicesProvided: ["Enterprise ERP Development", "Custom Software Development"],
+    gallery: [
+      { label: "Production Plan", caption: "Weekly schedule with capacity view" },
+      { label: "Inventory", caption: "Raw material stock by warehouse" },
+      { label: "Quality Checks", caption: "Batch inspection workflow" },
+    ],
   },
-
-  /* ─── ERP: BizFlow Suite ─── */
   {
-    id: "bizflow-erp",
-    title: "BizFlow Suite — Business Management ERP",
-    client: "Meridian Trading Co.",
+    id: "business-erp",
+    slug: "business-erp",
+    title: "Business ERP",
+    client: "Confidential Client",
+    clientType: "confidential",
     category: "erp",
     cardSize: "standard",
-    tagline: "All-in-one operations hub for a diversified trading business",
+    tagline: "CRM, inventory, sales, and accounting in one suite",
     description:
-      "Integrated ERP covering CRM, inventory, purchase, sales, accounting, HR, and branch management — accessible across 6 office locations via a single cloud platform.",
+      "A multi-branch trading company needed CRM, inventory, purchase, sales, accounting, and branch administration connected — with each branch operating semi-independently.",
+    problem:
+      "Sales teams entered orders in one system while inventory updates happened manually. Finance reconciled data at month-end, and branch managers lacked a consolidated view of operations.",
+    solution:
+      "We built a business ERP linking CRM pipelines, inventory movements, purchase orders, sales invoicing, and accounting entries with branch-level permissions and consolidated reporting.",
+    features: [
+      "CRM and lead tracking",
+      "Multi-branch inventory",
+      "Sales and purchase workflows",
+      "Accounting integration",
+      "User roles and permissions",
+      "Branch administration",
+    ],
+    modules: ["CRM", "Inventory", "Sales", "Purchase", "Finance", "HR", "Admin"],
+    industry: "Trading & Distribution",
     year: "2023",
-    tags: ["React", "Laravel", "MySQL", "Redis", "DigitalOcean"],
+    tags: ["React", "Laravel", "MySQL", "Redis"],
     metrics: [
-      { label: "Branches",         value: "6"       },
-      { label: "Monthly Reports",  value: "Auto"    },
-      { label: "Data Entry Time",  value: "−55%"    },
+      { label: "Branches", value: "Multi" },
+      { label: "Modules", value: "9" },
+      { label: "Access", value: "Role-based" },
     ],
-    accentColor:  "#F97316",
+    accentColor: "#F97316",
     accentColor2: "#FBBF24",
-    mockupType:   "browser",
-    mockupPalette: ["#0f1117", "#1a2942", "#F97316", "#FBBF24"],
+    mockupType: "browser",
+    mockupPalette: ["#f8fafc", "#ffffff", "#F97316", "#FBBF24"],
     results:
-      "Month-end close dropped from 8 days to same-day. Manual data entry reduced by 55% through automated integrations.",
-  },
-
-  /* ─── ERP: TableTech Restaurant POS ─── */
-  {
-    id: "tabletech-pos",
-    title: "TableTech — Restaurant POS System",
-    client: "Evercode Studio (Own Product)",
-    category: "erp",
-    cardSize: "featured",
-    tagline: "Our in-house cloud POS built for modern restaurants & food chains",
-    description:
-      "TableTech is Evercode Studio's own restaurant management product: table-billing, KOT printing, kitchen display, online order integration, inventory, daily reports, GST billing, and multi-branch management — all in one tablet-first interface.",
-    year: "2024",
-    tags: ["React", "Node.js", "MongoDB", "Socket.io", "Razorpay", "TypeScript"],
-    metrics: [
-      { label: "Avg. Table Turn",  value: "−18min"  },
-      { label: "Order Accuracy",   value: "99.4%"   },
-      { label: "Restaurants Live", value: "12+"     },
-      { label: "Daily Orders",     value: "3,200+"  },
+      "Manual data re-entry between sales and inventory dropped significantly. Branch managers review daily operations from one dashboard.",
+    status: "Completed",
+    servicesProvided: ["Enterprise ERP Development", "Web Application Development"],
+    gallery: [
+      { label: "CRM Pipeline", caption: "Lead to order conversion tracking" },
+      { label: "Branch Dashboard", caption: "Sales and stock by location" },
+      { label: "Finance", caption: "Accounts receivable overview" },
     ],
-    accentColor:  "#EC4899",
+  },
+  {
+    id: "everpos",
+    slug: "everpos",
+    title: "EverPOS",
+    client: "Internal Product",
+    clientType: "internal",
+    category: "pos",
+    cardSize: "featured",
+    tagline: "Restaurant billing, kitchen flow, and outlet reporting",
+    description:
+      "EverPOS is our in-house restaurant management product — built for outlets that need reliable table billing, kitchen coordination, GST invoicing, and daily sales reporting.",
+    problem:
+      "Many restaurants still run billing on generic POS tools not designed for table service, kitchen order flow, or GST-compliant invoicing in the Indian market.",
+    solution:
+      "We designed and built EverPOS as a tablet-first system covering table billing, KOT printing, kitchen display, inventory, GST invoices, role management, and multi-branch analytics.",
+    features: [
+      "Table billing and split bills",
+      "Kitchen order tickets (KOT)",
+      "GST-compliant invoicing",
+      "Inventory and recipe tracking",
+      "Sales analytics and daily reports",
+      "Role-based staff access",
+    ],
+    modules: ["Billing", "Tables", "Kitchen", "Inventory", "Reports", "Roles", "GST"],
+    industry: "Restaurant & Hospitality",
+    year: "2024",
+    tags: ["React", "Node.js", "MongoDB", "Socket.io", "TypeScript"],
+    metrics: [
+      { label: "Screens", value: "8" },
+      { label: "Billing", value: "GST-ready" },
+      { label: "Branches", value: "Multi" },
+    ],
+    accentColor: "#EC4899",
     accentColor2: "#F97316",
-    mockupType:   "split",
-    mockupPalette: ["#0f172a", "#1a0533", "#EC4899", "#F97316"],
+    mockupType: "pos",
+    mockupPalette: ["#f8fafc", "#ffffff", "#EC4899", "#F97316"],
     results:
-      "Deployed at 12+ restaurants. Average table-turn time reduced by 18 minutes. Kitchen error rate dropped to under 0.6%.",
+      "EverPOS serves as our reusable restaurant platform foundation — ready to deploy for new outlet clients with billing, kitchen, and reporting workflows already in place.",
+    status: "Internal Product",
+    servicesProvided: ["Restaurant POS Systems"],
+    gallery: [
+      { label: "Billing Screen", caption: "Table order with GST breakdown" },
+      { label: "Kitchen Display", caption: "Live KOT queue for kitchen staff" },
+      { label: "Sales Analytics", caption: "Daily revenue and item-wise reports" },
+    ],
   },
-
-  /* ─── Web: LuxeWear Shopify ─── */
   {
-    id: "luxewear-shopify",
-    title: "LuxeWear — Premium Fashion Shopify Store",
-    client: "LuxeWear Fashion Studio",
+    id: "shopify-fashion",
+    slug: "shopify-fashion-store",
+    title: "Shopify Fashion Store",
+    client: "Confidential Client",
+    clientType: "confidential",
     category: "web",
     cardSize: "featured",
-    tagline: "High-converting Shopify 2.0 store driving 3× revenue growth",
+    tagline: "Custom Shopify storefront for a fashion brand",
     description:
-      "Complete Shopify 2.0 rebuild: custom liquid theme, size-guide AR try-on, subscription bundles, loyalty rewards, and a streamlined checkout — designed to convert premium fashion shoppers.",
-    year: "2024",
-    tags: ["Shopify 2.0", "Liquid", "JavaScript", "Klaviyo", "ReCharge"],
-    metrics: [
-      { label: "Conversion Rate",  value: "+187%"  },
-      { label: "AOV Increase",     value: "+64%"   },
-      { label: "Page Load",        value: "0.8s"   },
-      { label: "Monthly GMV",      value: "₹1.2Cr" },
+      "A fashion brand needed a Shopify store with custom collection layouts, product detail pages, and a checkout flow aligned to their visual identity — not a generic theme.",
+    problem:
+      "The existing storefront looked templated, loaded slowly on mobile, and did not reflect the brand's premium positioning. Collection pages were hard to navigate during sales periods.",
+    solution:
+      "We built a custom Shopify theme with tailored homepage, collection, product, cart, and checkout sections — optimised for mobile shopping and seasonal campaigns.",
+    features: [
+      "Custom homepage layout",
+      "Collection and filter pages",
+      "Product detail templates",
+      "Cart and checkout styling",
+      "Mobile-responsive design",
+      "SEO-ready page structure",
     ],
-    accentColor:  "#EC4899",
+    modules: ["Homepage", "Collections", "Product Pages", "Cart", "Checkout"],
+    industry: "Fashion & Retail",
+    year: "2024",
+    tags: ["Shopify", "Liquid", "JavaScript"],
+    metrics: [
+      { label: "Pages", value: "12+" },
+      { label: "Collections", value: "8" },
+      { label: "Theme", value: "Custom" },
+    ],
+    accentColor: "#EC4899",
     accentColor2: "#7C3AED",
-    mockupType:   "split",
-    mockupPalette: ["#fdf2f8", "#fce7f3", "#EC4899", "#7C3AED"],
+    mockupType: "split",
+    mockupPalette: ["#fdf2f8", "#ffffff", "#EC4899", "#7C3AED"],
     results:
-      "187% conversion uplift within 90 days of launch. Store achieved ₹1.2Cr monthly GMV within the first quarter.",
-  },
-
-  /* ─── Web: Helios Group Corporate ─── */
-  {
-    id: "helios-corporate",
-    title: "Helios Group — Corporate Website & CMS",
-    client: "Helios Infrastructure Group",
-    category: "web",
-    cardSize: "standard",
-    tagline: "Multi-branch corporate web presence with headless CMS",
-    description:
-      "Professional corporate website with headless CMS, investor relations portal, press newsroom, project portfolio, and a careers module — managed entirely by the Helios marketing team.",
-    year: "2024",
-    tags: ["Next.js", "Contentful", "TypeScript", "Vercel", "i18n"],
-    metrics: [
-      { label: "Perf Score",      value: "98/100"  },
-      { label: "Traffic Growth",  value: "+230%"   },
-      { label: "Bounce Rate",     value: "−42%"    },
+      "Delivered a production-ready storefront with brand-aligned layouts. The client team can manage products and collections without developer involvement.",
+    status: "Completed",
+    servicesProvided: ["Shopify Development"],
+    gallery: [
+      { label: "Homepage", caption: "Hero and featured collection layout" },
+      { label: "Product Page", caption: "Size selector and image gallery" },
+      { label: "Checkout", caption: "Streamlined cart to payment flow" },
     ],
-    accentColor:  "#2563EB",
-    accentColor2: "#00D4FF",
-    mockupType:   "browser",
-    mockupPalette: ["#f8faff", "#dbeafe", "#2563EB", "#00D4FF"],
-    results:
-      "Organic traffic grew 230% in 6 months. Core Web Vitals scored 98/100. Lead form submissions increased by 3×.",
   },
-
-  /* ─── Web: ArchPro Solutions ─── */
   {
-    id: "archpro-website",
-    title: "ArchPro Solutions — Business Website",
-    client: "ArchPro Engineering Solutions",
+    id: "corporate-cms",
+    slug: "corporate-cms-website",
+    title: "Corporate CMS Website",
+    client: "Confidential Client",
+    clientType: "confidential",
     category: "web",
     cardSize: "standard",
-    tagline: "Premium static website for a mid-size engineering consultancy",
+    tagline: "Corporate website with CMS-managed content",
     description:
-      "Clean, fast, SEO-optimised 5-page static website with animated service sections, team showcase, project gallery, and integrated contact form with CRM webhook.",
+      "A corporate client needed a fast public website with services, projects, news, and careers sections — all editable by their internal marketing team without touching code.",
+    problem:
+      "Their previous site required a developer for every content change. Page updates were slow, and the marketing team could not publish news or job listings independently.",
+    solution:
+      "We built a Next.js frontend with a headless WordPress CMS backend. The client manages pages, blog posts, and career listings from a familiar admin interface.",
+    features: [
+      "Headless CMS integration",
+      "Services and project pages",
+      "News and blog section",
+      "Careers listing",
+      "Contact and lead forms",
+      "Fast static deployment",
+    ],
+    modules: ["Public Site", "CMS Dashboard", "Blog", "Careers", "Contact"],
+    industry: "Corporate Services",
+    year: "2024",
+    tags: ["Next.js", "WordPress", "TypeScript", "Vercel"],
+    metrics: [
+      { label: "Sections", value: "10+" },
+      { label: "CMS", value: "Headless" },
+      { label: "Hosting", value: "Vercel" },
+    ],
+    accentColor: "#2563EB",
+    accentColor2: "#00D4FF",
+    mockupType: "cms",
+    mockupPalette: ["#f8faff", "#ffffff", "#2563EB", "#00D4FF"],
+    results:
+      "The marketing team now publishes content independently. Site performance improved with static generation and CDN delivery.",
+    status: "Completed",
+    servicesProvided: ["Business Website Development", "Web Application Development"],
+    gallery: [
+      { label: "Corporate Homepage", caption: "Services and trust sections" },
+      { label: "CMS Dashboard", caption: "Content editing interface" },
+      { label: "News Section", caption: "Blog and announcements layout" },
+    ],
+  },
+  {
+    id: "static-website-01",
+    slug: "professional-services-website",
+    title: "Professional Services Website",
+    client: "Confidential Client",
+    clientType: "confidential",
+    category: "web",
+    cardSize: "standard",
+    tagline: "Service-focused business website with enquiry forms",
+    description:
+      "A professional services firm needed a clear five-page website explaining their offerings, team credentials, and contact paths — built to generate qualified enquiries.",
+    problem:
+      "The firm had no dedicated web presence. Prospects found them only through referrals and could not review services or submit enquiries online.",
+    solution:
+      "We delivered a responsive business website with service pages, project highlights, team overview, and integrated contact forms connected to their email workflow.",
+    features: [
+      "Service detail pages",
+      "Project showcase section",
+      "Team and credentials page",
+      "Contact and enquiry forms",
+      "Mobile-responsive layout",
+      "Fast static hosting",
+    ],
+    modules: ["Home", "Services", "Projects", "About", "Contact"],
+    industry: "Professional Services",
     year: "2023",
-    tags: ["React", "Framer Motion", "EmailJS", "Netlify"],
+    tags: ["React", "Tailwind CSS", "Email Integration"],
     metrics: [
-      { label: "Load Time",       value: "0.6s"   },
-      { label: "Enquiries / mo",  value: "+84%"   },
-      { label: "Google Rank",     value: "Top 5"  },
+      { label: "Pages", value: "5" },
+      { label: "Forms", value: "2" },
+      { label: "Deploy", value: "Static" },
     ],
-    accentColor:  "#7C3AED",
+    accentColor: "#7C3AED",
     accentColor2: "#EC4899",
-    mockupType:   "browser",
-    mockupPalette: ["#f5f3ff", "#ede8ff", "#7C3AED", "#EC4899"],
+    mockupType: "browser",
+    mockupPalette: ["#f5f3ff", "#ffffff", "#7C3AED", "#EC4899"],
     results:
-      "Monthly enquiries increased by 84% within 3 months. Website ranks on page 1 for 6 target keywords.",
-  },
-
-  /* ─── Branding: Apex Corporate Brand ─── */
-  {
-    id: "apex-brand",
-    title: "Apex Corp — Full Brand Identity",
-    client: "Apex Corporate Services Pvt. Ltd.",
-    category: "branding",
-    cardSize: "wide",
-    tagline: "A bold, credibility-first brand system for a business consulting firm",
-    description:
-      "Complete brand identity: logo design (primary, wordmark, icon, animated), brand strategy & positioning, visual language, colour system, typography, stationery, and comprehensive brand guidelines spanning 160 pages.",
-    year: "2024",
-    tags: ["Brand Strategy", "Logo Design", "Typography", "Stationery", "Brand Guidelines"],
-    metrics: [
-      { label: "Brand Assets",    value: "180+"   },
-      { label: "Deliverables",    value: "14"     },
-      { label: "Turnaround",      value: "3 wks"  },
+      "Launched a lightweight marketing site focused on service clarity. Enquiry forms route directly to the sales inbox.",
+    status: "Completed",
+    servicesProvided: ["Business Website Development"],
+    gallery: [
+      { label: "Services Page", caption: "Structured service offerings" },
+      { label: "Contact Form", caption: "Enquiry capture with validation" },
+      { label: "Mobile View", caption: "Responsive layout on phone screens" },
     ],
-    accentColor:  "#7C3AED",
-    accentColor2: "#EC4899",
-    mockupType:   "brand",
-    mockupPalette: ["#7C3AED", "#EC4899", "#1e1b4b", "#fdf4ff"],
-    results:
-      "Brand rolled out across 3 office locations and all digital channels. Client reported 40% increase in pitch meeting success rate.",
   },
-
-  /* ─── Video: Verde Organics Brand Film ─── */
   {
-    id: "verde-brand-film",
-    title: "Verde Organics — Brand Film",
-    client: "Verde Organics Pvt. Ltd.",
-    category: "video",
-    cardSize: "video",
-    tagline: "A cinematic product story film for an organic food brand launch",
-    description:
-      "2-minute brand film combining product lifestyle footage, motion graphics, and kinetic typography — produced for Verde's national launch campaign across Instagram, YouTube, and in-store digital displays.",
-    year: "2024",
-    tags: ["Video Edit", "Motion Graphics", "Colour Grade", "Sound Design"],
-    metrics: [
-      { label: "Views",         value: "1.8M"   },
-      { label: "Shares",        value: "12K"    },
-      { label: "Brand Recall",  value: "+67%"   },
-    ],
-    accentColor:  "#22C55E",
-    accentColor2: "#00D4FF",
-    mockupType:   "video",
-    mockupPalette: ["#0a1f0a", "#0d2818", "#22C55E", "#00D4FF"],
-    results:
-      "1.8M organic views in 45 days. Brand recall score increased 67% post-campaign.",
-  },
-
-  /* ─── Video: Konnect Social Suite ─── */
-  {
-    id: "konnect-social",
-    title: "Konnect Realty — Social Media Suite",
-    client: "Konnect Realty LLP",
-    category: "video",
+    id: "static-website-02",
+    slug: "logistics-company-website",
+    title: "Logistics Company Website",
+    client: "Private Enterprise Client",
+    clientType: "private-enterprise",
+    category: "web",
     cardSize: "standard",
-    tagline: "60+ branded social assets for a luxury real-estate launch",
+    tagline: "Corporate website for a logistics and transport business",
     description:
-      "Full social media content package for a high-end residential project launch: 8 short-form video ads, 24 carousel templates, 20 animated story templates, and a YouTube explainer video.",
-    year: "2024",
-    tags: ["After Effects", "Premiere Pro", "Canva Pro", "Social Design"],
-    metrics: [
-      { label: "Assets Made",    value: "60+"   },
-      { label: "Enquiries",      value: "+220%" },
-      { label: "Reel Views",     value: "640K"  },
+      "A logistics company needed a professional website presenting their fleet services, coverage areas, and quote request flow — aimed at B2B clients evaluating transport partners.",
+    problem:
+      "Potential clients could not find service details or coverage information online. Quote requests came only through phone calls, creating delays for the sales team.",
+    solution:
+      "We built a corporate website with fleet overview, service area maps, client trust sections, and a structured quote request form integrated with their sales workflow.",
+    features: [
+      "Fleet and services overview",
+      "Coverage area presentation",
+      "Quote request form",
+      "Client trust section",
+      "Responsive design",
+      "SEO-ready structure",
     ],
-    accentColor:  "#F97316",
-    accentColor2: "#EC4899",
-    mockupType:   "video",
-    mockupPalette: ["#1a0520", "#2d0a3e", "#F97316", "#EC4899"],
+    modules: ["Home", "Services", "Coverage", "About", "Quote Request"],
+    industry: "Logistics & Transport",
+    year: "2024",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    metrics: [
+      { label: "Pages", value: "5" },
+      { label: "Forms", value: "1" },
+      { label: "Type", value: "Corporate" },
+    ],
+    accentColor: "#2563EB",
+    accentColor2: "#7C3AED",
+    mockupType: "browser",
+    mockupPalette: ["#f8f9fa", "#ffffff", "#2563EB", "#7C3AED"],
     results:
-      "Project enquiries increased 220% in the launch month. All 3 towers sold within 90 days of campaign go-live.",
+      "The sales team now receives structured quote requests with service details pre-filled. The site presents fleet capabilities clearly to B2B prospects.",
+    status: "Completed",
+    servicesProvided: ["Business Website Development"],
+    gallery: [
+      { label: "Fleet Overview", caption: "Service and vehicle presentation" },
+      { label: "Quote Form", caption: "Structured B2B enquiry capture" },
+      { label: "Coverage Map", caption: "Service area visualisation" },
+    ],
+  },
+  {
+    id: "static-website-03",
+    slug: "healthcare-clinic-website",
+    title: "Healthcare Clinic Website",
+    client: "Confidential Client",
+    clientType: "confidential",
+    category: "web",
+    cardSize: "standard",
+    tagline: "Patient-facing website for a multi-specialty clinic",
+    description:
+      "A healthcare clinic required a trustworthy website with doctor profiles, department information, appointment enquiry forms, and clear contact details for new patients.",
+    problem:
+      "Patients called the front desk for basic information about departments and doctors. The clinic had no online presence that reflected their professional standards.",
+    solution:
+      "We designed a clean, accessible website with department pages, doctor profiles, appointment enquiry forms, and location details — optimised for mobile visitors.",
+    features: [
+      "Department and service pages",
+      "Doctor profile listings",
+      "Appointment enquiry form",
+      "Location and hours",
+      "Accessible colour contrast",
+      "Mobile-first layout",
+    ],
+    modules: ["Home", "Departments", "Doctors", "Appointments", "Contact"],
+    industry: "Healthcare",
+    year: "2024",
+    tags: ["React", "Tailwind CSS", "Vercel"],
+    metrics: [
+      { label: "Pages", value: "6" },
+      { label: "Departments", value: "4" },
+      { label: "Type", value: "Clinic" },
+    ],
+    accentColor: "#00D4FF",
+    accentColor2: "#2563EB",
+    mockupType: "browser",
+    mockupPalette: ["#f0f8ff", "#ffffff", "#00D4FF", "#2563EB"],
+    results:
+      "Patients can review departments and submit appointment enquiries online. Front desk call volume for basic information decreased.",
+    status: "Completed",
+    servicesProvided: ["Business Website Development"],
+    gallery: [
+      { label: "Homepage", caption: "Trust-focused hero and departments" },
+      { label: "Doctor Profiles", caption: "Specialist listing with credentials" },
+      { label: "Appointment Form", caption: "Patient enquiry capture" },
+    ],
   },
 ];

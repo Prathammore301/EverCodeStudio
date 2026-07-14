@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { BRAND_GRADIENT, BRAND_GRADIENT_H, CONTENT_MAX_WIDTH } from "@/constants/brand";
+import { POLISH } from "@/constants/polish";
 import { PRIMARY_NAV_LINKS } from "@/constants/navigation";
 import { ROUTES, getRouteKeyFromPathname } from "@/constants/routes";
+import { EvercodeLogo } from "@/components/common/EvercodeLogo";
 
 export function GlobalHeader() {
   const pathname = usePathname();
@@ -66,10 +68,10 @@ export function GlobalHeader() {
 
           <Link
             href={ROUTES.home}
-            className="flex-shrink-0 focus:outline-none"
+            className={`flex-shrink-0 ${POLISH.focusRing} rounded-xl`}
             aria-label="Evercode Studio — Home"
           >
-            <img src="/images/evercode-logo.png" alt="Evercode Studio" className="h-8 w-auto" />
+            <EvercodeLogo height={32} />
           </Link>
 
           <nav className="hidden items-center gap-0.5 md:flex" role="navigation" aria-label="Main">
@@ -80,7 +82,7 @@ export function GlobalHeader() {
                   key={link.route}
                   href={ROUTES[link.route]}
                   aria-current={active ? "page" : undefined}
-                  className="relative rounded-xl px-4 py-2 text-sm transition-colors duration-200 focus:outline-none"
+                  className={`relative rounded-xl px-4 py-2 text-sm transition-colors duration-200 ${POLISH.focusRing}`}
                   style={{
                     color: active ? "#0D0E15" : "rgba(13,14,21,0.55)",
                     fontWeight: active ? 600 : 400,
@@ -111,7 +113,7 @@ export function GlobalHeader() {
           </nav>
 
           <div className="hidden md:block">
-            <Link href={ROUTES.contact} className="inline-block focus:outline-none">
+            <Link href={ROUTES.contact} className={`inline-block ${POLISH.focusRing}`}>
               <motion.span
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}

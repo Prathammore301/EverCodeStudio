@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Portfolio",
   description:
-    "View Evercode Studio portfolio work across ERP systems, web and e-commerce platforms, branding, and video production.",
+    "View Evercode Studio portfolio work across ERP systems, restaurant POS, Shopify stores, corporate websites, and business web applications.",
   path: "/portfolio",
 });
 

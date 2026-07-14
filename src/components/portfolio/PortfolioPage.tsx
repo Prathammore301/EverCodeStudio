@@ -12,7 +12,7 @@ import { PROJECTS, type Category } from "@/data/portfolio";
 
 function PortfolioHero() {
   return (
-    <div className="relative pt-28 pb-14 px-6 overflow-hidden">
+    <div className="relative pt-28 pb-14 px-5 sm:px-6 overflow-hidden">
       {/* Ambient glows */}
       <div
         className="absolute top-0 left-1/4 w-[500px] h-[300px] rounded-full pointer-events-none opacity-15"
@@ -90,8 +90,8 @@ function PortfolioHero() {
               transition={{ duration: 0.6, delay: 0.18 }}
               className="text-lg text-[#0D0E15]/55 leading-relaxed max-w-xl"
             >
-              From complex enterprise platforms to iconic brand identities —
-              here's what happens when great strategy meets exceptional execution.
+              From ERP platforms and POS systems to business websites and Shopify stores —
+              selected projects that reflect the software we deliver for clients.
             </motion.p>
           </div>
 
@@ -103,9 +103,9 @@ function PortfolioHero() {
             className="grid grid-cols-3 gap-4"
           >
             {[
-              { value: "120+", label: "Projects\nDelivered", color: "#00D4FF" },
-              { value: "50+", label: "Happy\nClients", color: "#7C3AED" },
-              { value: "98%", label: "Client\nSatisfaction", color: "#F97316" },
+              { value: "9+", label: "Projects\nDelivered", color: "#00D4FF" },
+              { value: "4", label: "Solution\nTypes", color: "#7C3AED" },
+              { value: "24h", label: "Initial\nResponse", color: "#F97316" },
             ].map(({ value, label, color }) => (
               <div
                 key={label}
@@ -227,7 +227,7 @@ function ProjectGrid({ projects }: { projects: typeof PROJECTS }) {
 
 function PortfolioCTA() {
   return (
-    <div className="py-24 px-6">
+    <div className="section-padding">
       <div className="container mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -271,8 +271,8 @@ function PortfolioCTA() {
             >
               Start Your Project
             </p>
-            <h2 className="text-4xl font-bold text-[#0D0E15] mb-4">
-              Let's Build Your Next
+            <h2 className="mb-4 text-4xl font-bold text-[#0D0E15]">
+              Ready to Scope Your
               <br />
               <span
                 style={{
@@ -281,12 +281,12 @@ function PortfolioCTA() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                Success Story
+                Software Project?
               </span>
             </h2>
-            <p className="text-[#0D0E15]/55 mb-8 max-w-lg mx-auto leading-relaxed">
-              Ready to join our portfolio of high-impact digital products?
-              Book a free discovery call and let's talk.
+            <p className="mx-auto mb-8 max-w-lg leading-relaxed text-[#0D0E15]/55">
+              Share your ERP, SaaS, POS, or web application requirements.
+              We respond within 24 hours with clear next steps.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link

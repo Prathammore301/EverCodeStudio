@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Who We Are",
   description:
-    "Meet Evercode Studio — a premium software engineering and creative studio based in Vadodara, India, serving clients worldwide.",
+    "Meet Evercode Studio — a software engineering company based in Vadodara, India, building ERP, SaaS, POS, and web applications for clients worldwide.",
   path: "/who-we-are",
 });
 

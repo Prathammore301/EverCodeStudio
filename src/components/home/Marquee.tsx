@@ -2,32 +2,26 @@
 
 import { motion } from "motion/react";
 
-const PLACEHOLDER_CLIENTS = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  label: "Client Logo",
-}));
+const CAPABILITIES = [
+  { label: "Enterprise ERP", color: "#00D4FF" },
+  { label: "SaaS Platforms", color: "#2563EB" },
+  { label: "Restaurant POS", color: "#EC4899" },
+  { label: "Business Websites", color: "#7C3AED" },
+  { label: "Shopify Stores", color: "#22C55E" },
+  { label: "API Integrations", color: "#F97316" },
+  { label: "Custom Software", color: "#7C3AED" },
+  { label: "Cloud Deployment", color: "#00D4FF" },
+];
 
-function ClientLogoPlaceholder({ index }: { index: number }) {
-  const opacity = 0.28 + (index % 3) * 0.06;
-
+function CapabilityPill({ label, color }: { label: string; color: string }) {
   return (
-    <div className="flex flex-shrink-0 items-center gap-3 px-7 py-3">
-      <div
-        className="flex h-8 w-20 flex-shrink-0 items-center justify-center rounded-lg"
-        style={{
-          background: `rgba(13,14,21,${opacity * 0.08})`,
-          border: `1px solid rgba(13,14,21,${opacity * 0.12})`,
-        }}
+    <div className="flex flex-shrink-0 items-center gap-2.5 px-6 py-3">
+      <span
+        className="h-2 w-2 flex-shrink-0 rounded-full"
+        style={{ background: color, boxShadow: `0 0 8px ${color}55` }}
         aria-hidden="true"
-      >
-        <div
-          className="h-2.5 w-12 rounded-sm"
-          style={{ background: `rgba(13,14,21,${opacity})` }}
-        />
-      </div>
-      <span className="text-sm font-medium whitespace-nowrap text-[#0D0E15]/32">
-        Client Logo
-      </span>
+      />
+      <span className="text-sm font-medium whitespace-nowrap text-[#0D0E15]/58">{label}</span>
     </div>
   );
 }
@@ -39,23 +33,24 @@ function Dot() {
       style={{
         background: "linear-gradient(135deg, rgba(124,58,237,0.3), rgba(0,212,255,0.3))",
       }}
+      aria-hidden="true"
     />
   );
 }
 
 export function Marquee() {
-  const doubled = [...PLACEHOLDER_CLIENTS, ...PLACEHOLDER_CLIENTS];
+  const doubled = [...CAPABILITIES, ...CAPABILITIES];
 
   return (
-    <section className="overflow-hidden py-14">
+    <section className="section-padding-compact overflow-hidden" aria-label="Services we build">
       <div className="container mx-auto mb-8 max-w-7xl px-6">
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center text-sm tracking-wide text-[#0D0E15]/38"
+          className="text-center text-sm leading-relaxed tracking-[-0.01em] text-[#0D0E15]/42"
         >
-          Trusted by startups, local businesses, and growing brands worldwide.
+          Engineering ERP, SaaS, POS, and web systems for businesses in India and worldwide.
         </motion.p>
       </div>
 
@@ -73,11 +68,11 @@ export function Marquee() {
           <motion.div
             className="flex items-center"
             animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
           >
-            {doubled.map((client, i) => (
-              <div key={`${client.id}-${i}`} className="flex items-center">
-                <ClientLogoPlaceholder index={i} />
+            {doubled.map((item, i) => (
+              <div key={`${item.label}-${i}`} className="flex items-center">
+                <CapabilityPill label={item.label} color={item.color} />
                 {i < doubled.length - 1 && <Dot />}
               </div>
             ))}

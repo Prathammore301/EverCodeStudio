@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { LeftPanel } from "./LeftPanel";
 import { MultiStepForm } from "./FormSteps";
+import { ROUTES } from "@/constants/routes";
+import { siteConfig } from "@/config/site.config";
 
 /* ─── Animated page background ─────────────── */
 function PageBackground() {
@@ -96,7 +99,7 @@ const FAQS = [
   },
   {
     q: "What happens after I submit this form?",
-    a: "You'll receive a confirmation email, then a personalised response within 24 hours with next steps and a custom quote.",
+    a: "Your brief is delivered to our team at hello@evercodestudio.com. We review it personally and respond within one business day with next steps.",
   },
 ];
 
@@ -190,14 +193,15 @@ export function ContactPage() {
               WebkitBackdropFilter: "blur(28px)",
               boxShadow:
                 "0 1px 0 rgba(255,255,255,0.9) inset, " +
-                "0 32px 96px rgba(0,0,0,0.09), " +
-                "0 8px 32px rgba(0,0,0,0.05), " +
-                "0 2px 8px rgba(0,0,0,0.04)",
-              border: "1px solid rgba(255,255,255,0.75)",
-              outline: "1px solid rgba(0,0,0,0.045)",
+                "0 32px 96px rgba(13,14,21,0.08), " +
+                "0 8px 32px rgba(13,14,21,0.04), " +
+                "0 2px 8px rgba(13,14,21,0.03)",
+              border: "1px solid rgba(255,255,255,0.85)",
+              outline: "1px solid rgba(13,14,21,0.035)",
               outlineOffset: -1,
             }}
           >
+            <div className="glass-inner-highlight rounded-3xl" aria-hidden />
             {/* Shared gradient mesh */}
             <div
               className="absolute inset-0 pointer-events-none"
@@ -326,11 +330,13 @@ export function ContactPage() {
                       className="relative rounded-2xl overflow-hidden flex-1"
                       style={{
                         background: "rgba(255,255,255,0.88)",
-                        border: "1px solid rgba(255,255,255,0.9)",
-                        boxShadow: "0 8px 40px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.95) inset",
-                        backdropFilter: "blur(12px)",
+                        border: "1px solid rgba(255,255,255,0.92)",
+                        boxShadow: "0 8px 40px rgba(13,14,21,0.06), 0 1px 0 rgba(255,255,255,0.98) inset",
+                        backdropFilter: "blur(16px)",
+                        WebkitBackdropFilter: "blur(16px)",
                       }}
                     >
+                      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
                       {/* Gradient top stripe */}
                       <div
                         className="h-[2px] w-full flex-shrink-0"
@@ -380,20 +386,22 @@ export function ContactPage() {
             className="pb-8 text-center text-[11px] text-[#0D0E15]/32"
             style={{ borderTop: "1px solid rgba(0,0,0,0.05)", paddingTop: 20 }}
           >
-            <span>© 2024 Evercode Studio · Vadodara, Gujarat, India · </span>
-            <button
-              className="hover:opacity-70 transition-opacity cursor-pointer focus:outline-none focus-visible:underline"
+            <span>© {new Date().getFullYear()} {siteConfig.copyright} · {siteConfig.location} · </span>
+            <Link
+              href={ROUTES.privacyPolicy}
+              className="hover:opacity-70 transition-opacity focus:outline-none focus-visible:underline"
               style={{ background: "linear-gradient(90deg, #7C3AED, #EC4899)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}
             >
               Privacy Policy
-            </button>
+            </Link>
             <span> · </span>
-            <button
-              className="hover:opacity-70 transition-opacity cursor-pointer focus:outline-none focus-visible:underline"
+            <Link
+              href={ROUTES.termsAndConditions}
+              className="hover:opacity-70 transition-opacity focus:outline-none focus-visible:underline"
               style={{ background: "linear-gradient(90deg, #2563EB, #7C3AED)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}
             >
               Terms of Service
-            </button>
+            </Link>
           </div>
 
         </div>

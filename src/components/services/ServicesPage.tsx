@@ -3,12 +3,12 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowUpRight, Code2, Palette } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { BackToHomeLink } from "@/components/common/BackToHomeLink";
 import { ROUTES } from "@/constants/routes";
 import { ServiceCard, FeaturedServiceCard } from "./ServiceCard";
 import { TechStack } from "./TechStack";
-import { DEV_SERVICES, CREATIVE_SERVICES } from "@/data/services";
+import { SOFTWARE_SERVICES } from "@/data/services";
 
 /* ── Helpers ─────────────────────────────── */
 
@@ -66,7 +66,7 @@ function SectionDivider({ label, accent, accent2 }: { label: string; accent: str
 /* ── Hero ────────────────────────────────── */
 function ServicesHero() {
   return (
-    <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+    <section className="relative pt-28 pb-20 px-5 sm:px-6 overflow-hidden">
       {/* Grid background */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -129,7 +129,7 @@ function ServicesHero() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                What We Build &amp; Create
+                Software Engineering Services
               </span>
             </motion.div>
 
@@ -140,7 +140,7 @@ function ServicesHero() {
               className="text-5xl lg:text-6xl xl:text-7xl text-[#0D0E15] leading-[1.04]"
               style={{ fontWeight: 800 }}
             >
-              Full-Spectrum{" "}
+              Business{" "}
               <span
                 style={{
                   background: "linear-gradient(135deg, #00D4FF 0%, #2563EB 40%, #7C3AED 75%, #EC4899 100%)",
@@ -148,10 +148,10 @@ function ServicesHero() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                Digital
+                Software
               </span>
               <br />
-              Services
+              Built to Last
             </motion.h1>
 
             <motion.p
@@ -160,9 +160,8 @@ function ServicesHero() {
               transition={{ duration: 0.6, delay: 0.18 }}
               className="text-lg text-[#0D0E15]/55 max-w-xl leading-relaxed"
             >
-              From custom ERP systems and enterprise software to iconic
-              brand identities and motion graphics — everything under one roof,
-              executed to an uncompromising standard.
+              ERP systems, SaaS platforms, POS software, web applications, and business websites —
+              scoped, built, and maintained for companies that need dependable systems.
             </motion.p>
 
             <motion.div
@@ -172,7 +171,7 @@ function ServicesHero() {
               className="flex flex-wrap gap-4"
             >
               <a
-                href="#dev-section"
+                href="#services-section"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-white"
                 style={{
                   background: "linear-gradient(135deg, #00D4FF, #2563EB, #7C3AED)",
@@ -180,19 +179,19 @@ function ServicesHero() {
                 }}
               >
                 <Code2 size={15} />
-                Development Services
+                View All Services
               </a>
-              <a
-                href="#creative-section"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-white"
+              <Link
+                href={ROUTES.contact}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-[#0D0E15]/70"
                 style={{
-                  background: "linear-gradient(135deg, #7C3AED, #EC4899, #F97316)",
-                  boxShadow: "0 6px 24px rgba(236,72,153,0.28)",
+                  border: "1.5px solid rgba(13,14,21,0.12)",
+                  background: "rgba(255,255,255,0.6)",
                 }}
               >
-                <Palette size={15} />
-                Creative Services
-              </a>
+                Discuss a Project
+                <ArrowUpRight size={15} />
+              </Link>
             </motion.div>
           </div>
 
@@ -204,10 +203,10 @@ function ServicesHero() {
             className="grid grid-cols-2 gap-4"
           >
             {[
-              { label: "Services Offered", value: "14", color: "#00D4FF", color2: "#2563EB" },
-              { label: "Years Experience", value: "5+", color: "#7C3AED", color2: "#EC4899" },
-              { label: "Industries Served", value: "12+", color: "#F97316", color2: "#FBBF24" },
-              { label: "Projects Shipped", value: "120+", color: "#EC4899", color2: "#7C3AED" },
+              { label: "Core Services", value: "9", color: "#00D4FF", color2: "#2563EB" },
+              { label: "Projects Delivered", value: "9+", color: "#7C3AED", color2: "#EC4899" },
+              { label: "Solution Types", value: "4", color: "#F97316", color2: "#FBBF24" },
+              { label: "Initial Response", value: "24h", color: "#EC4899", color2: "#7C3AED" },
             ].map(({ label, value, color, color2 }, i) => (
               <motion.div
                 key={label}
@@ -309,7 +308,7 @@ function SectionHeader({
 /* ── CTA ─────────────────────────────────── */
 function ServicesCTA() {
   return (
-    <section className="py-24 px-6">
+    <section className="section-padding">
       <div className="container mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -374,8 +373,8 @@ function ServicesCTA() {
               </h2>
 
               <p className="text-lg text-[#0D0E15]/55 max-w-xl leading-relaxed">
-                Let's discuss your requirements and build something exceptional together.
-                Free 30-minute discovery call — no commitment.
+                Share your requirements for ERP, SaaS, POS, or web software.
+                We respond within 24 hours with a practical next step.
               </p>
 
               <div className="flex flex-wrap gap-4 justify-center">
@@ -421,50 +420,42 @@ function ServicesCTA() {
 
 /* ── Page ────────────────────────────────── */
 export function ServicesPage() {
-  const devFeatured = DEV_SERVICES.filter((s) => s.featured);
-  const devRegular = DEV_SERVICES.filter((s) => !s.featured);
-  const creativeFeatured = CREATIVE_SERVICES.filter((s) => s.featured);
-  const creativeRegular = CREATIVE_SERVICES.filter((s) => !s.featured);
+  const featured = SOFTWARE_SERVICES.filter((s) => s.featured);
+  const regular = SOFTWARE_SERVICES.filter((s) => !s.featured);
 
   return (
     <div className="min-h-screen" style={{ background: "#ffffff", color: "#0D0E15" }}>
-      {/* Hero */}
       <ServicesHero />
 
-      {/* Thin divider */}
       <div style={{ height: 1, background: "rgba(0,0,0,0.05)", margin: "0 24px" }} />
 
-      {/* ── Development & Engineering ── */}
-      <section id="dev-section" className="py-24 px-6">
+      <section id="services-section" className="section-padding">
         <div className="container mx-auto max-w-7xl">
           <SectionHeader
-            badge="Development & Engineering"
-            title="We Build Systems That"
-            titleAccent="Scale"
-            subtitle="From custom ERP platforms to enterprise-grade web applications — precision-engineered software that solves real business problems and grows with you."
+            badge="Software Engineering"
+            title="Services Built for"
+            titleAccent="Operations"
+            subtitle="Each engagement includes clear scope, documented deliverables, and software structured for long-term maintenance."
             accent="#2563EB"
             accent2="#00D4FF"
             icon={Code2}
           />
 
-          {/* Featured ERP card */}
-          {devFeatured.slice(0, 1).map((svc) => (
+          {featured.slice(0, 1).map((svc) => (
             <div key={svc.id} className="mb-6">
               <FeaturedServiceCard service={svc} />
             </div>
           ))}
 
-          <SectionDivider label="More Dev Services" accent="#2563EB" accent2="#00D4FF" />
+          <SectionDivider label="More Services" accent="#2563EB" accent2="#00D4FF" />
 
-          {/* Regular dev grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {devRegular.map((svc, i) => (
+            {regular.map((svc, i) => (
               <ServiceCard key={svc.id} service={svc} index={i} section="dev" />
             ))}
           </div>
 
-          {/* Additional featured dev cards (if any) */}
-          {devFeatured.slice(1).map((svc) => (
+          {featured.slice(1).map((svc) => (
             <div key={svc.id} className="mt-6">
               <FeaturedServiceCard service={svc} />
             </div>
@@ -472,53 +463,6 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* Section divider */}
-      <div className="px-6">
-        <div
-          className="mx-auto max-w-7xl h-px"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(124,58,237,0.2), rgba(236,72,153,0.2), transparent)" }}
-        />
-      </div>
-
-      {/* ── Creative & Digital Solutions ── */}
-      <section id="creative-section" className="py-24 px-6">
-        <div className="container mx-auto max-w-7xl">
-          <SectionHeader
-            badge="Creative & Digital Solutions"
-            title="We Design Brands That"
-            titleAccent="Resonate"
-            subtitle="Iconic identities, motion graphics, and content ecosystems — creative work that makes your brand unforgettable across every touchpoint."
-            accent="#7C3AED"
-            accent2="#EC4899"
-            icon={Palette}
-          />
-
-          {/* Featured brand identity card */}
-          {creativeFeatured.slice(0, 1).map((svc) => (
-            <div key={svc.id} className="mb-6">
-              <FeaturedServiceCard service={svc} />
-            </div>
-          ))}
-
-          <SectionDivider label="More Creative Services" accent="#7C3AED" accent2="#EC4899" />
-
-          {/* Regular creative grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {creativeRegular.map((svc, i) => (
-              <ServiceCard key={svc.id} service={svc} index={i} section="creative" />
-            ))}
-          </div>
-
-          {/* Featured motion card */}
-          {creativeFeatured.slice(1).map((svc) => (
-            <div key={svc.id} className="mt-6">
-              <FeaturedServiceCard service={svc} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Section divider */}
       <div className="px-6">
         <div
           className="mx-auto max-w-7xl h-px"
@@ -526,10 +470,8 @@ export function ServicesPage() {
         />
       </div>
 
-      {/* Tech stack */}
       <TechStack />
 
-      {/* Section divider */}
       <div className="px-6">
         <div
           className="mx-auto max-w-7xl h-px"
@@ -537,7 +479,6 @@ export function ServicesPage() {
         />
       </div>
 
-      {/* CTA */}
       <ServicesCTA />
     </div>
   );

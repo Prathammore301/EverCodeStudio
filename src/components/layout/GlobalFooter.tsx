@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUp, Mail, MapPin, Phone, ExternalLink } from "lucide-react";
@@ -8,6 +7,8 @@ import { siteConfig } from "@/config/site.config";
 import { FOOTER_NAV_COLUMNS } from "@/constants/navigation";
 import { ROUTES } from "@/constants/routes";
 import { SOCIAL_LINKS } from "@/constants/social";
+import { POLISH, glassSurface } from "@/constants/polish";
+import { EvercodeLogo } from "@/components/common/EvercodeLogo";
 import type { FooterNavItem } from "@/constants/navigation";
 
 const CONTACT_ITEMS = [
@@ -22,11 +23,8 @@ function BackToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       whileHover={{ scale: 1.1, y: -2 }}
       whileTap={{ scale: 0.95 }}
-      className="flex h-10 w-10 items-center justify-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
-      style={{
-        background: "linear-gradient(135deg, rgba(0,212,255,0.1), rgba(124,58,237,0.1))",
-        border: "1px solid rgba(124,58,237,0.2)",
-      }}
+      className={`flex h-10 w-10 items-center justify-center rounded-xl ${POLISH.focusRing}`}
+      style={glassSurface({ accent: "#7C3AED", opacity: 0.75 })}
       aria-label="Back to top"
     >
       <ArrowUp size={16} style={{ color: "#7C3AED" }} />
@@ -39,7 +37,7 @@ function FooterNavLink({ item }: { item: FooterNavItem }) {
     return (
       <Link
         href={item.href}
-        className="group flex items-center gap-1 text-sm text-[#0D0E15]/52 transition-colors duration-150 hover:text-[#0D0E15] focus:outline-none focus-visible:underline"
+        className="group flex items-center gap-1 text-sm text-[#0D0E15]/52 transition-colors duration-200 hover:text-[#0D0E15] focus-premium"
       >
         {item.label}
         <ExternalLink size={10} className="opacity-0 transition-opacity group-hover:opacity-40" />
@@ -51,7 +49,7 @@ function FooterNavLink({ item }: { item: FooterNavItem }) {
     return (
       <Link
         href={ROUTES[item.route]}
-        className="text-left text-sm text-[#0D0E15]/52 transition-colors duration-150 hover:text-[#0D0E15] focus:outline-none focus-visible:underline"
+        className="text-left text-sm text-[#0D0E15]/52 transition-colors duration-200 hover:text-[#0D0E15] focus-premium"
       >
         {item.label}
       </Link>
@@ -62,17 +60,6 @@ function FooterNavLink({ item }: { item: FooterNavItem }) {
 }
 
 export function GlobalFooter() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  function handleSubscribe(e: React.FormEvent) {
-    e.preventDefault();
-    if (email.trim() && email.includes("@")) {
-      setSubscribed(true);
-      setEmail("");
-    }
-  }
-
   return (
     <footer
       className="relative overflow-hidden"
@@ -99,18 +86,13 @@ export function GlobalFooter() {
         }}
       />
 
-      <div className="relative z-10 container mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-1 gap-12 pt-14 pb-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div className="relative z-10 container mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="grid grid-cols-1 gap-12 pt-16 pb-12 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:pt-[4.5rem]">
           <div className="flex flex-col gap-6">
-            <img
-              src="/images/evercode-logo.png"
-              alt="Evercode Studio"
-              className="h-11 w-auto object-contain"
-              style={{ maxWidth: 200 }}
-            />
+            <EvercodeLogo height={40} />
 
-            <p className="max-w-xs text-sm leading-relaxed text-[#0D0E15]/50">
-              {siteConfig.tagline} Your trusted digital partner, worldwide.
+            <p className="max-w-xs text-sm leading-[1.65] text-[#0D0E15]/52">
+              {siteConfig.tagline}
             </p>
 
             <div className="flex flex-col gap-3">
@@ -128,7 +110,7 @@ export function GlobalFooter() {
                         border: "1px solid rgba(124,58,237,0.15)",
                       }}
                     >
-                      <Icon size={13} style={{ color: "#7C3AED" }} />
+                      <Icon size={POLISH.icon.sm} strokeWidth={POLISH.icon.stroke} style={{ color: "#7C3AED" }} />
                     </div>
                     <span className="text-sm text-[#0D0E15]/60 transition-colors duration-150 group-hover:text-[#2563EB]">
                       {label}
@@ -143,7 +125,7 @@ export function GlobalFooter() {
                         border: "1px solid rgba(124,58,237,0.15)",
                       }}
                     >
-                      <Icon size={13} style={{ color: "#7C3AED" }} />
+                      <Icon size={POLISH.icon.sm} strokeWidth={POLISH.icon.stroke} style={{ color: "#7C3AED" }} />
                     </div>
                     <span className="text-sm text-[#0D0E15]/60">{label}</span>
                   </div>
@@ -156,15 +138,13 @@ export function GlobalFooter() {
                 <motion.a
                   key={s.id}
                   href={s.href}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={s.label}
                   whileHover={{ y: -3, scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="group relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl text-[11px] font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
-                  style={{
-                    background: "rgba(13,14,21,0.045)",
-                    border: "1px solid rgba(13,14,21,0.08)",
-                    color: "rgba(13,14,21,0.45)",
-                  }}
+                  className={`group relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl text-[11px] font-bold focus-premium ${POLISH.focusRing}`}
+                  style={glassSurface({ opacity: 0.7 })}
                 >
                   <span className="absolute transition-all duration-200 group-hover:scale-50 group-hover:opacity-0">
                     {s.letters}
@@ -185,50 +165,21 @@ export function GlobalFooter() {
 
             <div className="flex flex-col gap-3">
               <p className="text-xs font-semibold tracking-widest text-[#0D0E15]/38 uppercase">
-                Stay Updated
+                Start a Project
               </p>
-              {subscribed ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 text-sm"
-                  style={{ color: "#22C55E" }}
-                  role="status"
-                >
-                  <div
-                    className="flex h-5 w-5 items-center justify-center rounded-full"
-                    style={{ background: "rgba(34,197,94,0.12)" }}
-                  >
-                    <span style={{ fontSize: 10 }}>✓</span>
-                  </div>
-                  You&apos;re subscribed!
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex gap-2">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your@email.com"
-                    aria-label="Newsletter email"
-                    className="min-w-0 flex-1 rounded-xl px-3.5 py-2.5 text-sm text-[#0D0E15] placeholder:text-[#0D0E15]/32 focus:outline-none"
-                    style={{
-                      border: "1.5px solid rgba(0,0,0,0.1)",
-                      background: "rgba(0,0,0,0.02)",
-                    }}
-                  />
-                  <button
-                    type="submit"
-                    className="flex-shrink-0 rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
-                    style={{
-                      background: "linear-gradient(135deg, #2563EB, #7C3AED)",
-                      boxShadow: "0 4px 14px rgba(124,58,237,0.3)",
-                    }}
-                  >
-                    Join
-                  </button>
-                </form>
-              )}
+              <p className="max-w-xs text-sm leading-relaxed text-[#0D0E15]/48">
+                Share your requirements and we&apos;ll respond within one business day.
+              </p>
+              <Link
+                href={ROUTES.contact}
+                className={`inline-flex w-fit items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white ${POLISH.focusRing}`}
+                style={{
+                  background: "linear-gradient(135deg, #2563EB, #7C3AED)",
+                  boxShadow: "0 4px 14px rgba(124,58,237,0.3)",
+                }}
+              >
+                Contact Us
+              </Link>
             </div>
           </div>
 
@@ -258,8 +209,8 @@ export function GlobalFooter() {
           }}
         />
 
-        <div className="flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
-          <p className="text-xs text-[#0D0E15]/35">
+        <div className="flex flex-col items-center justify-between gap-4 py-7 sm:flex-row sm:py-8">
+          <p className="text-xs leading-relaxed text-[#0D0E15]/38">
             © {new Date().getFullYear()} {siteConfig.copyright} · {siteConfig.location}
           </p>
 

@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Evercode Studio",
   legalName: "Evercode Studio",
-  tagline: "Building solutions. Designing brands. Growing businesses.",
+  tagline: "Custom business software, engineered for long-term growth.",
   description:
-    "Evercode Studio is a premium software engineering company specializing in ERP systems, custom software, web development, Shopify, WordPress, and creative brand services.",
+    "Evercode Studio builds ERP systems, SaaS platforms, POS solutions, web applications, and business websites for companies that need reliable, maintainable software.",
   url: "https://evercodestudio.com",
   locale: "en_US",
   email: "hello@evercodestudio.com",

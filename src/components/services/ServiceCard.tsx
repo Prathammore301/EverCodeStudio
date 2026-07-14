@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Check, ArrowUpRight } from "lucide-react";
 import { ServiceIcon } from "./ServiceIcons";
 import { ServiceMockup } from "./ServiceMockup";
+import { ROUTES } from "@/constants/routes";
+import { POLISH, glassSurface, glassHoverShadow } from "@/constants/polish";
 import type { ServiceItem } from "@/data/services";
 
 /* Small crosshair accent */
@@ -24,179 +27,20 @@ function Crosshair({ className = "" }: { className?: string }) {
   );
 }
 
-/* Code-inspired block for dev cards */
-function CodeBlock({ accent, accent2 }: { accent: string; accent2: string }) {
-  const lines = [
-    { tokens: [{ c: accent, t: "const" }, { c: "#0D0E15", t: " build" }, { c: "#9CA3AF", t: " = async () => {" }] },
-    { tokens: [{ c: accent2, t: "  await" }, { c: "#0D0E15", t: " deploy" }, { c: "#9CA3AF", t: "({" }] },
-    { tokens: [{ c: "#9CA3AF", t: "    scale: " }, { c: accent, t: '"infinite"' }, { c: "#9CA3AF", t: "," }] },
-    { tokens: [{ c: "#9CA3AF", t: "    secure: " }, { c: accent2, t: "true" }, { c: "#9CA3AF", t: "," }] },
-    { tokens: [{ c: "#9CA3AF", t: "  });" }] },
-    { tokens: [{ c: "#9CA3AF", t: "};" }] },
-  ];
-
-  return (
-    <div
-      className="rounded-xl p-4 font-mono text-xs leading-relaxed overflow-hidden"
-      style={{
-        background: "rgba(13,14,21,0.03)",
-        border: "1px solid rgba(13,14,21,0.07)",
-      }}
-    >
-      {/* Window chrome */}
-      <div className="flex gap-1.5 mb-3">
-        {["#FF5F57", "#FFBD2E", "#28C840"].map((c) => (
-          <div key={c} className="w-2.5 h-2.5 rounded-full" style={{ background: c, opacity: 0.7 }} />
-        ))}
-      </div>
-      {lines.map((line, li) => (
-        <div key={li} className="flex">
-          <span className="mr-3 text-[10px]" style={{ color: "rgba(0,0,0,0.2)", minWidth: 12 }}>
-            {li + 1}
-          </span>
-          {line.tokens.map((tok, ti) => (
-            <span key={ti} style={{ color: tok.c }}>{tok.t}</span>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* Architecture / flow diagram block */
-function FlowDiagram({ accent, accent2 }: { accent: string; accent2: string }) {
-  const nodes = [
-    { label: "Client", x: 10, y: 50 },
-    { label: "API", x: 43, y: 20 },
-    { label: "DB", x: 43, y: 80 },
-    { label: "Output", x: 76, y: 50 },
-  ];
-
-  return (
-    <div
-      className="rounded-xl overflow-hidden"
-      style={{
-        background: "rgba(13,14,21,0.02)",
-        border: "1px solid rgba(13,14,21,0.06)",
-        padding: "14px",
-      }}
-    >
-      <svg width="100%" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <linearGradient id={`flow-g-${accent.replace("#","")}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={accent} />
-            <stop offset="100%" stopColor={accent2} />
-          </linearGradient>
-          <marker id={`arrow-${accent.replace("#","")}`} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0,0 L6,3 L0,6 Z" fill={accent2} fillOpacity="0.5" />
-          </marker>
-        </defs>
-
-        {/* Edges */}
-        <line x1="34" y1="50" x2="70" y2="22" stroke={accent} strokeWidth="1.2" strokeOpacity="0.4"
-          strokeDasharray="3 2" markerEnd={`url(#arrow-${accent.replace("#","")})`} />
-        <line x1="34" y1="50" x2="70" y2="78" stroke={accent2} strokeWidth="1.2" strokeOpacity="0.4"
-          strokeDasharray="3 2" />
-        <line x1="90" y1="22" x2="125" y2="48" stroke={accent} strokeWidth="1.2" strokeOpacity="0.4" />
-        <line x1="90" y1="78" x2="125" y2="52" stroke={accent2} strokeWidth="1.2" strokeOpacity="0.4" />
-
-        {/* Nodes */}
-        {nodes.map((n) => (
-          <g key={n.label} transform={`translate(${n.x * 2}, ${n.y})`}>
-            <rect x="-14" y="-10" width="28" height="20" rx="5"
-              fill={`url(#flow-g-${accent.replace("#","")})`} fillOpacity="0.15"
-              stroke={accent} strokeWidth="1" strokeOpacity="0.5" />
-            <text x="0" y="5" textAnchor="middle" fontSize="8" fill="#0D0E15" fontFamily="monospace" fillOpacity="0.75">
-              {n.label}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-/* Abstract creative swatch block */
-function CreativeSwatch({ accent, accent2, iconType }: { accent: string; accent2: string; iconType: string }) {
-  if (iconType === "brand") {
-    return (
-      <div className="grid grid-cols-4 gap-2 p-3 rounded-xl"
-        style={{ background: "rgba(13,14,21,0.02)", border: "1px solid rgba(13,14,21,0.05)" }}>
-        {[accent, accent2, `${accent}60`, "#F8F9FA", "#0D0E15", `${accent2}40`, "#FFFFFF", "#E5E7EB"].map((c, i) => (
-          <div key={i} className="aspect-square rounded-lg" style={{ background: c, border: "1px solid rgba(0,0,0,0.07)" }} />
-        ))}
-      </div>
-    );
-  }
-  if (iconType === "uiux") {
-    return (
-      <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(13,14,21,0.06)", background: "rgba(255,255,255,0.8)" }}>
-        <div className="flex h-7" style={{ background: "rgba(13,14,21,0.03)", borderBottom: "1px solid rgba(0,0,0,0.05)" }}>
-          <div className="flex items-center gap-1 px-3">
-            {["#FF5F57","#FFBD2E","#28C840"].map(c => <div key={c} className="w-2 h-2 rounded-full" style={{ background: c, opacity: 0.7 }} />)}
-          </div>
-        </div>
-        <div className="p-3 grid grid-cols-3 gap-2">
-          <div className="col-span-1 flex flex-col gap-1.5">
-            {[accent, accent2, "rgba(13,14,21,0.1)"].map((c, i) => (
-              <div key={i} className="rounded" style={{ height: 18, background: c, opacity: i === 2 ? 1 : 0.25 }} />
-            ))}
-          </div>
-          <div className="col-span-2 rounded-lg" style={{ background: `${accent}12`, border: `1px solid ${accent}20` }} />
-        </div>
-      </div>
-    );
-  }
-  if (iconType === "motion" || iconType === "video") {
-    return (
-      <div className="rounded-xl flex items-center justify-center" style={{
-        height: 72, background: `linear-gradient(135deg, ${accent}12, ${accent2}08)`,
-        border: "1px solid rgba(13,14,21,0.06)"
-      }}>
-        <div className="flex items-end gap-1 h-10">
-          {[40, 70, 55, 90, 65, 80, 50, 95, 60, 75].map((h, i) => (
-            <div key={i} className="w-2.5 rounded-t"
-              style={{ height: `${h}%`, background: i % 2 === 0 ? accent : accent2, opacity: 0.6 }} />
-          ))}
-        </div>
-      </div>
-    );
-  }
-  // Default logo / poster / social
-  return (
-    <div className="rounded-xl overflow-hidden flex items-center justify-center gap-4 p-4"
-      style={{ background: `linear-gradient(135deg, ${accent}08, ${accent2}06)`, border: "1px solid rgba(13,14,21,0.05)" }}>
-      <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-        style={{ background: `linear-gradient(135deg, ${accent}30, ${accent2}20)`, border: `1px solid ${accent}25` }}>
-        <div className="w-4 h-4 rounded" style={{ background: `linear-gradient(135deg, ${accent}, ${accent2})` }} />
-      </div>
-      <div className="flex flex-col gap-1.5 flex-1">
-        <div className="rounded-full" style={{ height: 5, background: `${accent}50` }} />
-        <div className="rounded-full" style={{ height: 4, width: "70%", background: `${accent2}35` }} />
-        <div className="rounded-full" style={{ height: 3, width: "50%", background: "rgba(13,14,21,0.1)" }} />
-      </div>
-    </div>
-  );
-}
-
 /* ────────────────────────────────────────────
    Main ServiceCard
 ─────────────────────────────────────────── */
 export function ServiceCard({
   service,
   index,
-  section,
+  section: _section,
 }: {
   service: ServiceItem;
   index: number;
   section: "dev" | "creative";
 }) {
   const [hovered, setHovered] = useState(false);
-
-  const isEven = index % 2 === 0;
   const delay = (index % 4) * 0.07;
-
-  const isDev = section === "dev";
 
   return (
     <motion.article
@@ -207,16 +51,14 @@ export function ServiceCard({
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       whileHover={{ y: -6, transition: { duration: 0.22 } }}
-      className="group relative flex flex-col rounded-2xl overflow-hidden"
+      className="group relative flex flex-col overflow-hidden rounded-2xl"
       style={{
-        background: "#ffffff",
-        border: `1px solid ${hovered ? service.accent + "28" : "rgba(0,0,0,0.06)"}`,
-        boxShadow: hovered
-          ? `0 12px 48px ${service.accent}14, 0 4px 16px rgba(0,0,0,0.06)`
-          : "0 2px 12px rgba(0,0,0,0.04)",
-        transition: "border 0.3s, box-shadow 0.3s",
+        ...glassSurface({ accent: service.accent, elevated: hovered, opacity: hovered ? 0.9 : 0.82 }),
+        boxShadow: hovered ? glassHoverShadow(service.accent) : glassSurface({ accent: service.accent }).boxShadow,
+        transition: "box-shadow 0.35s ease, transform 0.35s ease",
       }}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Corner crosshairs */}
       <Crosshair className="top-2 left-2" />
       <Crosshair className="top-2 right-2" />
@@ -265,7 +107,7 @@ export function ServiceCard({
         </div>
 
         {/* Description */}
-        <p className="text-sm text-[#0D0E15]/58 leading-relaxed">
+        <p className={`${POLISH.type.body}`}>
           {service.description}
         </p>
 
@@ -297,24 +139,25 @@ export function ServiceCard({
         </ul>
 
         {/* CTA */}
-        <button
-          className="group/btn mt-1 w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium transition-all duration-250"
-          style={{
-            background: hovered
-              ? `linear-gradient(135deg, ${service.accent}, ${service.accent2})`
-              : `${service.accent}0d`,
-            color: hovered ? "#ffffff" : service.accent,
-            border: hovered ? "1px solid transparent" : `1px solid ${service.accent}22`,
-            boxShadow: hovered ? `0 6px 20px ${service.accent}30` : "none",
-            transition: "all 0.25s",
-          }}
-        >
-          Learn More
-          <ArrowUpRight
-            size={14}
-            className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200"
-          />
-        </button>
+        <Link href={ROUTES.contact} className={`mt-1 w-full ${POLISH.focusRing}`}>
+          <span
+            className="group/btn flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium transition-all duration-250"
+            style={{
+              background: hovered
+                ? `linear-gradient(135deg, ${service.accent}, ${service.accent2})`
+                : `${service.accent}0d`,
+              color: hovered ? "#ffffff" : service.accent,
+              border: hovered ? "1px solid transparent" : `1px solid ${service.accent}22`,
+              boxShadow: hovered ? `0 6px 20px ${service.accent}30` : "none",
+            }}
+          >
+            Get Started
+            <ArrowUpRight
+              size={14}
+              className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            />
+          </span>
+        </Link>
       </div>
 
       {/* Bottom gradient bar */}
@@ -334,7 +177,6 @@ export function ServiceCard({
 /* Featured service — spans full width, horizontal layout */
 export function FeaturedServiceCard({ service }: { service: ServiceItem }) {
   const [hovered, setHovered] = useState(false);
-  const isDev = ["erp", "software", "web", "shopify", "wordpress", "api"].includes(service.iconType);
 
   return (
     <motion.article
@@ -344,16 +186,14 @@ export function FeaturedServiceCard({ service }: { service: ServiceItem }) {
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      className="group relative rounded-2xl overflow-hidden"
+      className="group relative overflow-hidden rounded-2xl"
       style={{
-        background: "#ffffff",
-        border: `1px solid ${hovered ? service.accent + "30" : "rgba(0,0,0,0.07)"}`,
-        boxShadow: hovered
-          ? `0 20px 64px ${service.accent}16, 0 4px 20px rgba(0,0,0,0.05)`
-          : "0 4px 20px rgba(0,0,0,0.05)",
-        transition: "border 0.3s, box-shadow 0.3s",
+        ...glassSurface({ accent: service.accent, elevated: hovered, opacity: hovered ? 0.9 : 0.84 }),
+        boxShadow: hovered ? glassHoverShadow(service.accent) : glassSurface({ accent: service.accent }).boxShadow,
+        transition: "box-shadow 0.35s ease",
       }}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Crosshairs at corners */}
       <Crosshair className="top-3 left-3" />
       <Crosshair className="top-3 right-3" />
@@ -412,7 +252,7 @@ export function FeaturedServiceCard({ service }: { service: ServiceItem }) {
             </div>
           </div>
 
-          <p className="text-[#0D0E15]/58 leading-relaxed">{service.description}</p>
+          <p className={`${POLISH.type.body}`}>{service.description}</p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {service.features.map((feat) => (
@@ -429,8 +269,9 @@ export function FeaturedServiceCard({ service }: { service: ServiceItem }) {
           </ul>
 
           <div className="flex gap-3 pt-2">
-            <button
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-white"
+            <Link
+              href={ROUTES.contact}
+              className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium text-white ${POLISH.focusRing}`}
               style={{
                 background: `linear-gradient(135deg, ${service.accent}, ${service.accent2})`,
                 boxShadow: `0 6px 24px ${service.accent}35`,
@@ -438,13 +279,13 @@ export function FeaturedServiceCard({ service }: { service: ServiceItem }) {
             >
               Get Started
               <ArrowUpRight size={14} />
-            </button>
-            <button
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#0D0E15]/60 hover:text-[#0D0E15] transition-colors"
-              style={{ border: "1px solid rgba(13,14,21,0.1)" }}
+            </Link>
+            <Link
+              href={ROUTES.portfolio}
+              className={`inline-flex items-center gap-2 rounded-xl border border-black/10 px-5 py-3 text-sm font-medium text-[#0D0E15]/60 transition-colors hover:text-[#0D0E15] ${POLISH.focusRing}`}
             >
               See Case Studies
-            </button>
+            </Link>
           </div>
         </div>
 

@@ -1,0 +1,77 @@
+/* Evercode Studio — Phase 6 premium polish utilities */
+
+@layer utilities {
+  .section-padding {
+    @apply px-5 py-20 sm:px-6 sm:py-24 lg:py-28;
+  }
+
+  .section-padding-compact {
+    @apply px-5 py-16 sm:px-6 sm:py-20 lg:py-24;
+  }
+
+  .glass-inner-highlight {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.06) 32%,
+      transparent 55%
+    );
+  }
+
+  .glass-edge-light {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.95),
+      transparent
+    );
+  }
+
+  .focus-premium {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]/35 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .prose-width {
+    max-width: 42rem;
+  }
+
+  .prose-width-narrow {
+    max-width: 36rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  .section-padding {
+    @apply py-28;
+  }
+}

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, MessageSquare } from "lucide-react";
 import { ROUTES } from "@/constants/routes";
+import { POLISH, primaryButtonShadow } from "@/constants/polish";
 
 export function CTASection() {
   return (
-    <section id="contact" className="py-24 px-6">
+    <section id="contact" className="section-padding">
       <div className="container mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 32 }}
@@ -57,15 +58,12 @@ export function CTASection() {
                   }}
                   className="font-medium"
                 >
-                  Available for new projects
+                  Available for new software projects
                 </span>
               </div>
 
-              <h2
-                className="text-4xl lg:text-6xl text-[#0D0E15] max-w-3xl leading-tight tracking-tight"
-                style={{ fontWeight: 800 }}
-              >
-                Ready to Build
+              <h2 className={`${POLISH.type.sectionTitle} text-[#0D0E15] max-w-3xl`} style={{ fontWeight: 800 }}>
+                Ready to Scope Your
                 <br />
                 <span
                   style={{
@@ -74,26 +72,25 @@ export function CTASection() {
                     WebkitTextFillColor: "transparent",
                   }}
                 >
-                  Something Great?
+                  Next Build?
                 </span>
               </h2>
 
-              <p className="text-lg text-[#0D0E15]/55 max-w-xl leading-relaxed">
-                Let's turn your vision into a high-performance digital product.
-                Book a free discovery call — no commitment required.
+              <p className={`prose-width ${POLISH.type.sectionSubtitle} max-w-xl`}>
+                Tell us about your ERP, SaaS, POS, or web application requirements.
+                We respond within 24 hours with clear next steps.
               </p>
 
               <div className="flex flex-wrap gap-4 justify-center">
-                <Link href={ROUTES.contact} className="inline-block focus:outline-none">
+                <Link href={ROUTES.contact} className={`inline-block ${POLISH.focusRing} rounded-xl`}>
                   <motion.span
-                    whileHover={{ scale: 1.03 }}
+                    whileHover={{ scale: 1.03, y: -1 }}
                     whileTap={{ scale: 0.97 }}
                     className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl px-8 py-4 text-base font-semibold text-white"
                     style={{
                       background:
                         "linear-gradient(135deg, #00D4FF 0%, #2563EB 35%, #7C3AED 65%, #EC4899 100%)",
-                      boxShadow:
-                        "0 8px 32px rgba(124,58,237,0.4), 0 1px 0 rgba(255,255,255,0.2) inset",
+                      boxShadow: primaryButtonShadow(),
                     }}
                   >
                     <motion.div
@@ -109,24 +106,26 @@ export function CTASection() {
                     />
                     <span className="relative z-10">Start Your Project</span>
                     <ArrowRight
-                      size={17}
+                      size={POLISH.icon.md}
                       className="relative z-10 transition-transform duration-200 group-hover:translate-x-1"
                     />
                   </motion.span>
                 </Link>
 
-                <Link href={ROUTES.contact} className="inline-block focus:outline-none">
+                <Link href={ROUTES.contact} className={`inline-block ${POLISH.focusRing} rounded-xl`}>
                   <motion.span
-                    whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.8)" }}
+                    whileHover={{ scale: 1.02, y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     className="inline-flex items-center gap-2.5 rounded-xl px-8 py-4 text-base font-medium text-[#0D0E15] transition-all duration-200"
                     style={{
-                      border: "1.5px solid rgba(13,14,21,0.15)",
-                      background: "rgba(255,255,255,0.5)",
-                      backdropFilter: "blur(8px)",
+                      border: "1.5px solid rgba(255,255,255,0.92)",
+                      background: "rgba(255,255,255,0.62)",
+                      backdropFilter: "blur(16px)",
+                      WebkitBackdropFilter: "blur(16px)",
+                      boxShadow: "0 4px 20px rgba(13,14,21,0.05), 0 1px 0 rgba(255,255,255,0.95) inset",
                     }}
                   >
-                    <MessageSquare size={18} className="opacity-60" />
+                    <MessageSquare size={POLISH.icon.md} className="opacity-60" />
                     <span>Book a Discovery Call</span>
                   </motion.span>
                 </Link>

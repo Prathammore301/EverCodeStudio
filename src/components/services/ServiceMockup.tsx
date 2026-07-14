@@ -1,604 +1,594 @@
-/** Realistic SaaS-style UI mockups for each service type. Pure CSS/SVG, no external assets. */
+/** Premium product-focused mockups — one unique visual per service. Light theme only. */
 
-interface MockupProps { accent: string; accent2: string }
+import { DeviceFrame } from "./mockups/DeviceFrame";
+import { Bar, KpiCard, LightSidebar, Pill } from "./mockups/primitives";
 
-/* ── Shared primitives ── */
-function Row({ label, value, color }: { label: string; value: string; color: string }) {
-  return (
-    <div className="flex items-center justify-between py-1" style={{ borderBottom: "1px solid rgba(0,0,0,0.04)" }}>
-      <span style={{ fontSize: 8, color: "rgba(13,14,21,0.45)" }}>{label}</span>
-      <span style={{ fontSize: 8, fontWeight: 700, color }}>{value}</span>
-    </div>
-  );
-}
-function Pill({ text, color }: { text: string; color: string }) {
-  return (
-    <span className="px-1.5 py-0.5 rounded-full" style={{ fontSize: 7, fontWeight: 700, background: `${color}18`, color }}>
-      {text}
-    </span>
-  );
-}
-function Bar({ pct, color }: { pct: number; color: string }) {
-  return (
-    <div className="rounded-full overflow-hidden" style={{ height: 4, background: "rgba(0,0,0,0.06)" }}>
-      <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
-    </div>
-  );
-}
-function MiniSidebar({ accent }: { accent: string }) {
-  return (
-    <div className="flex flex-col gap-1 p-1.5" style={{ width: 30, background: "#0f172a", borderRadius: "0 0 0 12px" }}>
-      <div className="w-4 h-4 rounded mx-auto" style={{ background: `${accent}40` }} />
-      {[1, 2, 3, 4, 5].map((i) => (
-        <div key={i} className="w-4 h-2 rounded mx-auto" style={{ background: i === 1 ? `${accent}60` : "rgba(255,255,255,0.1)" }} />
-      ))}
-    </div>
-  );
+interface MockupProps {
+  accent: string;
+  accent2: string;
 }
 
-/* ── ERP Dashboard ── */
+/* ── 1. Enterprise ERP ── */
 export function ERPMockup({ accent, accent2 }: MockupProps) {
-  const kpis = [
-    { label: "Revenue",   value: "₹84.2L",  color: accent  },
-    { label: "Invoices",  value: "1,248",    color: accent2 },
-    { label: "Employees", value: "142",      color: "#EC4899" },
-    { label: "Stock SKUs",value: "3,891",    color: "#F97316" },
-  ];
+  const nav = ["Dashboard", "Employees", "Inventory", "Finance", "Reports"];
   return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#e8ecf0", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <div className="flex-1 mx-1 rounded" style={{ height: 6, background: "rgba(0,0,0,0.1)" }} />
-      </div>
-      <div className="flex" style={{ minHeight: 90 }}>
-        <MiniSidebar accent={accent} />
-        <div className="flex-1 p-2 flex flex-col gap-2">
-          <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>Business Dashboard</p>
+    <DeviceFrame url="erp.evercodestudio.com" accent={accent}>
+      <div className="flex" style={{ minHeight: 118 }}>
+        <LightSidebar accent={accent} items={nav} active={0} />
+        <div className="flex flex-1 flex-col gap-1.5 p-2">
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>Operations Dashboard</p>
+            <Pill text="Live" color="#22C55E" />
+          </div>
           <div className="grid grid-cols-4 gap-1">
-            {kpis.map(k => (
-              <div key={k.label} className="rounded-lg p-1.5" style={{ background: `${k.color}0d`, border: `1px solid ${k.color}22` }}>
-                <p style={{ fontSize: 7, color: "rgba(13,14,21,0.4)" }}>{k.label}</p>
-                <p style={{ fontSize: 11, fontWeight: 800, color: k.color, lineHeight: 1.2 }}>{k.value}</p>
-              </div>
-            ))}
+            <KpiCard label="Revenue" value="₹84.2L" change="+12%" color={accent} />
+            <KpiCard label="Employees" value="142" color={accent2} />
+            <KpiCard label="Stock SKUs" value="3,891" color="#F97316" />
+            <KpiCard label="Invoices" value="1,248" color="#EC4899" />
           </div>
           <div className="flex gap-1.5">
-            <div className="flex-1 rounded-lg p-1.5" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)" }}>
-              <p style={{ fontSize: 7, fontWeight: 600, color: "#0D0E15", marginBottom: 4 }}>Monthly Revenue</p>
-              <div className="flex items-end gap-0.5" style={{ height: 22 }}>
-                {[40,60,45,80,65,90,72,88,55,95,70,85].map((h,i) => (
-                  <div key={i} className="flex-1 rounded-sm" style={{ height: `${h}%`, background: i === 11 ? accent : `${accent}55` }} />
+            <div
+              className="flex-1 rounded-lg p-1.5"
+              style={{ background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+            >
+              <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 3 }}>Monthly Revenue</p>
+              <div className="flex h-5 items-end gap-0.5">
+                {[40, 55, 48, 72, 65, 88, 70, 92, 58, 95, 78, 85].map((h, i) => (
+                  <div
+                    key={i}
+                    className="flex-1 rounded-sm"
+                    style={{ height: `${h}%`, background: i === 11 ? accent : `${accent}45` }}
+                  />
                 ))}
               </div>
             </div>
-            <div className="rounded-lg p-1.5" style={{ width: 72, background: "#fff", border: "1px solid rgba(0,0,0,0.06)" }}>
-              <p style={{ fontSize: 7, fontWeight: 600, color: "#0D0E15", marginBottom: 3 }}>Dept. Budget</p>
-              {[["Sales","78%",accent],["HR","54%",accent2],["IT","91%","#22C55E"]].map(([l,v,c]) => (
-                <div key={l as string} className="flex flex-col gap-0.5 mb-1">
-                  <div className="flex justify-between">
-                    <span style={{ fontSize: 6, color: "rgba(13,14,21,0.4)" }}>{l}</span>
-                    <span style={{ fontSize: 6, fontWeight: 700, color: c as string }}>{v}</span>
-                  </div>
-                  <Bar pct={parseInt(v as string)} color={c as string} />
+            <div
+              className="rounded-lg p-1.5"
+              style={{ width: 68, background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+            >
+              <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 2 }}>Activity</p>
+              {["PO approved · 2m", "Invoice #1842", "Stock alert · WH2"].map((l, i) => (
+                <div key={l} className="flex items-center gap-1 py-0.5">
+                  <div
+                    className="h-1 w-1 rounded-full"
+                    style={{ background: i === 0 ? "#22C55E" : accent }}
+                  />
+                  <span style={{ fontSize: 5.5, color: "rgba(13,14,21,0.45)" }}>{l}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </DeviceFrame>
   );
 }
 
-/* ── Custom Software / App Dashboard ── */
+/* ── 2. Custom Software ── */
 export function SoftwareMockup({ accent, accent2 }: MockupProps) {
+  const tasks = [
+    { t: "Vendor onboarding review", s: "In Progress", c: accent },
+    { t: "Q3 report sign-off", s: "Pending", c: "#F97316" },
+    { t: "Client portal update", s: "Done", c: "#22C55E" },
+  ];
   return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#0f172a" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#1e293b", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <div className="flex-1 mx-1 rounded" style={{ height: 6, background: "rgba(255,255,255,0.1)" }} />
-        <Pill text="v2.4.1" color={accent} />
+    <DeviceFrame url="workflow.evercodestudio.com" accent={accent}>
+      <div className="flex" style={{ minHeight: 118 }}>
+        <LightSidebar accent={accent} items={["Tasks", "Workflows", "Reports", "Alerts"]} active={0} />
+        <div className="flex flex-1 flex-col gap-1.5 p-2">
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>Workflow Manager</p>
+            <Pill text="3 notifications" color={accent2} />
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            <KpiCard label="Open Tasks" value="24" color={accent} />
+            <KpiCard label="Completed" value="186" color="#22C55E" />
+            <KpiCard label="Overdue" value="2" color="#F97316" />
+          </div>
+          <div
+            className="rounded-lg p-1.5"
+            style={{ background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+          >
+            <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 3 }}>Active Workflows</p>
+            {tasks.map((task) => (
+              <div
+                key={task.t}
+                className="mb-1 flex items-center justify-between rounded-md px-1.5 py-1 last:mb-0"
+                style={{ background: "rgba(13,14,21,0.02)" }}
+              >
+                <span style={{ fontSize: 6.5, color: "#0D0E15" }}>{task.t}</span>
+                <Pill text={task.s} color={task.c} />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="p-3 flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <p style={{ fontSize: 8, fontWeight: 700, color: "#ffffff" }}>App Analytics</p>
-          <Pill text="Live ●" color="#22C55E" />
+    </DeviceFrame>
+  );
+}
+
+/* ── 3. SaaS Product ── */
+export function SaaSMockup({ accent, accent2 }: MockupProps) {
+  return (
+    <DeviceFrame url="admin.evercodestudio.com" accent={accent}>
+      <div className="flex" style={{ minHeight: 118 }}>
+        <LightSidebar accent={accent} items={["Overview", "Users", "Billing", "Analytics"]} active={0} />
+        <div className="flex flex-1 flex-col gap-1.5 p-2">
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>Tenant Dashboard</p>
+            <Pill text="Pro Plan" color={accent2} />
+          </div>
+          <div className="grid grid-cols-4 gap-1">
+            <KpiCard label="MRR" value="₹4.8L" change="+8%" color={accent} />
+            <KpiCard label="Subscribers" value="312" color={accent2} />
+            <KpiCard label="Churn" value="1.2%" color="#22C55E" />
+            <KpiCard label="Active Users" value="1,840" color="#EC4899" />
+          </div>
+          <div className="flex gap-1.5">
+            <div
+              className="flex-1 rounded-lg p-1.5"
+              style={{ background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+            >
+              <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 2 }}>Subscriptions</p>
+              {[
+                ["Enterprise", "Enterprise", accent],
+                ["Professional", "Pro", accent2],
+                ["Starter", "Starter", "#7C3AED"],
+              ].map(([name, plan, c]) => (
+                <div key={name as string} className="flex items-center justify-between py-0.5">
+                  <span style={{ fontSize: 6, color: "#0D0E15" }}>{name}</span>
+                  <Pill text={plan as string} color={c as string} />
+                </div>
+              ))}
+            </div>
+            <div
+              className="rounded-lg p-1.5"
+              style={{ width: 56, background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+            >
+              <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 2 }}>Usage</p>
+              {[78, 54, 91].map((v, i) => (
+                <div key={i} className="mb-1">
+                  <Bar pct={v} color={[accent, accent2, "#22C55E"][i]} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="grid grid-cols-3 gap-1.5">
-          {[
-            { l: "DAU",    v: "12,840", c: accent  },
-            { l: "Events", v: "284K",   c: accent2 },
-            { l: "Uptime", v: "99.9%",  c: "#22C55E" },
-          ].map(k => (
-            <div key={k.l} className="rounded-lg p-1.5" style={{ background: `${k.c}18`, border: `1px solid ${k.c}30` }}>
-              <p style={{ fontSize: 7, color: "rgba(255,255,255,0.4)" }}>{k.l}</p>
-              <p style={{ fontSize: 12, fontWeight: 800, color: k.c }}>{k.v}</p>
+      </div>
+    </DeviceFrame>
+  );
+}
+
+/* ── 4. Restaurant POS (EverPOS) ── */
+export function POSMockup({ accent, accent2 }: MockupProps) {
+  const tables = ["T1", "T2", "T3", "T4", "T5", "T6"];
+  return (
+    <DeviceFrame url="pos.evercodestudio.com" accent={accent}>
+      <div className="p-2" style={{ minHeight: 118 }}>
+        <div className="mb-1.5 flex items-center justify-between">
+          <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>EverPOS · Main Floor</p>
+          <div className="flex gap-1">
+            <Pill text="Billing" color={accent} />
+            <Pill text="Kitchen" color={accent2} />
+          </div>
+        </div>
+        <div className="mb-1.5 grid grid-cols-6 gap-0.5">
+          {tables.map((t, i) => (
+            <div
+              key={t}
+              className="flex flex-col items-center rounded-md py-1"
+              style={{
+                background: i < 3 ? `${accent}12` : "#fff",
+                border: `1px solid ${i < 3 ? accent : "rgba(13,14,21,0.08)"}30`,
+              }}
+            >
+              <span style={{ fontSize: 6, fontWeight: 700, color: i < 3 ? accent : "rgba(13,14,21,0.5)" }}>
+                {t}
+              </span>
+              <span style={{ fontSize: 5, color: "rgba(13,14,21,0.35)" }}>
+                {i < 3 ? "Occupied" : "Free"}
+              </span>
             </div>
           ))}
         </div>
-        {/* Activity log */}
-        <div className="rounded-lg p-1.5" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
-          <p style={{ fontSize: 7, fontWeight: 600, color: "rgba(255,255,255,0.5)", marginBottom: 4 }}>Activity Log</p>
-          {["User login · 2s ago","API call /orders · 5s","DB backup complete · 1m","Deploy v2.4.1 · 3m"].map((l, i) => (
-            <div key={i} className="flex items-center gap-1.5 py-0.5">
-              <div className="w-1 h-1 rounded-full" style={{ background: i === 0 ? "#22C55E" : i === 1 ? accent : "rgba(255,255,255,0.2)" }} />
-              <span style={{ fontSize: 7, color: "rgba(255,255,255,0.4)" }}>{l}</span>
+        <div className="flex gap-1.5">
+          <div
+            className="flex-1 rounded-lg p-1.5"
+            style={{ background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+          >
+            <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 2 }}>Order · Table 2</p>
+            {[
+              ["Paneer Tikka", "₹320"],
+              ["Butter Naan ×2", "₹120"],
+              ["Masala Dosa", "₹180"],
+            ].map(([item, price]) => (
+              <div key={item as string} className="flex justify-between py-0.5">
+                <span style={{ fontSize: 6, color: "#0D0E15" }}>{item}</span>
+                <span style={{ fontSize: 6, fontWeight: 600, color: accent }}>{price}</span>
+              </div>
+            ))}
+            <div
+              className="mt-1 flex justify-between border-t pt-1"
+              style={{ borderColor: "rgba(13,14,21,0.06)" }}
+            >
+              <span style={{ fontSize: 6.5, fontWeight: 700, color: "#0D0E15" }}>Total (incl. GST)</span>
+              <span style={{ fontSize: 7, fontWeight: 800, color: accent }}>₹728</span>
             </div>
+          </div>
+          <div
+            className="rounded-lg p-1.5"
+            style={{ width: 52, background: `${accent2}08`, border: `1px solid ${accent2}18` }}
+          >
+            <p style={{ fontSize: 6, fontWeight: 600, color: accent2, marginBottom: 2 }}>Kitchen</p>
+            {["KOT #142", "KOT #143"].map((k) => (
+              <div key={k} className="mb-1 rounded px-1 py-0.5" style={{ background: "#fff", fontSize: 5.5 }}>
+                {k}
+              </div>
+            ))}
+            <Pill text="2 pending" color="#F97316" />
+          </div>
+        </div>
+      </div>
+    </DeviceFrame>
+  );
+}
+
+/* ── 5. Web Application ── */
+export function WebAppMockup({ accent, accent2 }: MockupProps) {
+  return (
+    <DeviceFrame url="portal.businessapp.com" accent={accent}>
+      <div className="flex" style={{ minHeight: 118 }}>
+        <LightSidebar accent={accent} items={["Admin", "Users", "Reports", "Settings"]} active={0} />
+        <div className="flex flex-1 flex-col gap-1.5 p-2">
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>Admin Console</p>
+            <Pill text="142 users online" color="#22C55E" />
+          </div>
+          <div className="grid grid-cols-2 gap-1">
+            <div
+              className="rounded-lg p-1.5"
+              style={{ background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+            >
+              <p style={{ fontSize: 6.5, fontWeight: 600, color: accent, marginBottom: 2 }}>User Portal</p>
+              {["Dashboard", "Documents", "Support"].map((m) => (
+                <div key={m} className="mb-0.5 rounded px-1 py-0.5" style={{ background: `${accent}08`, fontSize: 6 }}>
+                  {m}
+                </div>
+              ))}
+            </div>
+            <div
+              className="rounded-lg p-1.5"
+              style={{ background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+            >
+              <p style={{ fontSize: 6.5, fontWeight: 600, color: accent2, marginBottom: 2 }}>Reports</p>
+              <div className="flex h-6 items-end gap-0.5">
+                {[50, 70, 45, 85, 60].map((h, i) => (
+                  <div
+                    key={i}
+                    className="flex-1 rounded-sm"
+                    style={{ height: `${h}%`, background: i % 2 === 0 ? accent : accent2, opacity: 0.7 }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div
+            className="rounded-lg px-1.5 py-1"
+            style={{ background: `${accent}06`, border: `1px solid ${accent}15` }}
+          >
+            <span style={{ fontSize: 6, color: "rgba(13,14,21,0.5)" }}>
+              Role-based access · Audit logs · Export to PDF
+            </span>
+          </div>
+        </div>
+      </div>
+    </DeviceFrame>
+  );
+}
+
+/* ── 6. Business Website (multi-device) ── */
+export function WebsiteMockup({ accent, accent2 }: MockupProps) {
+  return (
+    <div className="flex items-end justify-center gap-2 p-2" style={{ minHeight: 118, background: "#f8fafc" }}>
+      {/* Desktop */}
+      <div
+        className="flex-1 overflow-hidden rounded-lg"
+        style={{ border: "1px solid rgba(13,14,21,0.08)", boxShadow: "0 4px 16px rgba(13,14,21,0.06)" }}
+      >
+        <div className="flex gap-1 px-1.5 py-1" style={{ background: "#e8ecf0" }}>
+          {["#ff5f57", "#ffbd2e", "#28c840"].map((c) => (
+            <div key={c} className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />
           ))}
+        </div>
+        <div className="bg-white p-2">
+          <div className="mb-1 flex items-center justify-between">
+            <div className="h-1.5 w-8 rounded" style={{ background: accent }} />
+            <div className="flex gap-1">
+              {[6, 6, 6].map((w, i) => (
+                <div key={i} className="h-1 rounded" style={{ width: w, background: "rgba(13,14,21,0.12)" }} />
+              ))}
+            </div>
+          </div>
+          <div
+            className="mb-1 rounded p-2"
+            style={{ background: `linear-gradient(135deg,${accent}12,${accent2}08)` }}
+          >
+            <div className="mb-1 h-2 w-3/4 rounded" style={{ background: "rgba(13,14,21,0.15)" }} />
+            <div className="h-1.5 w-1/2 rounded" style={{ background: "rgba(13,14,21,0.08)" }} />
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            {[accent, accent2, "#F97316"].map((c, i) => (
+              <div key={i} className="rounded p-1" style={{ background: `${c}10` }}>
+                <div className="mb-0.5 h-3 rounded" style={{ background: `${c}25` }} />
+                <div className="h-1 w-2/3 rounded" style={{ background: "rgba(13,14,21,0.08)" }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* Tablet */}
+      <div
+        className="w-12 overflow-hidden rounded-md"
+        style={{ border: "1px solid rgba(13,14,21,0.08)", boxShadow: "0 2px 8px rgba(13,14,21,0.05)" }}
+      >
+        <div className="bg-white p-1">
+          <div className="mb-1 h-1 w-6 rounded" style={{ background: accent }} />
+          <div className="mb-1 h-4 rounded" style={{ background: `${accent}15` }} />
+          <div className="grid grid-cols-2 gap-0.5">
+            <div className="h-2 rounded" style={{ background: `${accent2}20` }} />
+            <div className="h-2 rounded" style={{ background: `${accent}20` }} />
+          </div>
+        </div>
+      </div>
+      {/* Mobile */}
+      <div
+        className="w-7 overflow-hidden rounded-md"
+        style={{ border: "1px solid rgba(13,14,21,0.08)", boxShadow: "0 2px 8px rgba(13,14,21,0.05)" }}
+      >
+        <div className="bg-white p-0.5">
+          <div className="mb-0.5 h-0.5 w-4 rounded" style={{ background: accent }} />
+          <div className="mb-0.5 h-3 rounded" style={{ background: `${accent}12` }} />
+          <div className="h-1.5 rounded" style={{ background: `${accent2}15` }} />
         </div>
       </div>
     </div>
   );
 }
 
-/* ── Web / Responsive Website ── */
-export function WebMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#e8ecf0", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <div className="flex-1 mx-1 h-4 rounded flex items-center px-1.5 gap-1" style={{ background: "rgba(0,0,0,0.08)" }}>
-          <div className="w-2 h-2 rounded-full" style={{ background: "rgba(0,0,0,0.2)" }} />
-          <div className="rounded" style={{ width: 60, height: 4, background: "rgba(0,0,0,0.15)" }} />
-        </div>
-      </div>
-      {/* Website preview */}
-      <div style={{ background: "#ffffff" }}>
-        {/* Nav */}
-        <div className="flex items-center justify-between px-3 py-1.5" style={{ borderBottom: "1px solid rgba(0,0,0,0.05)" }}>
-          <div className="rounded" style={{ width: 40, height: 6, background: `${accent}80` }} />
-          <div className="flex gap-2">
-            {[24,20,20,18].map((w,i) => <div key={i} className="rounded" style={{ width: w, height: 5, background: "rgba(0,0,0,0.1)" }} />)}
-          </div>
-          <div className="rounded-lg px-2 py-1" style={{ background: `linear-gradient(135deg,${accent},${accent2})`, fontSize: 7, color: "#fff", fontWeight: 700 }}>Contact</div>
-        </div>
-        {/* Hero */}
-        <div className="px-3 py-3 flex gap-3 items-center">
-          <div className="flex-1">
-            <div className="rounded mb-1.5" style={{ width: "85%", height: 8, background: "rgba(0,0,0,0.15)" }} />
-            <div className="rounded mb-1.5" style={{ width: "65%", height: 6, background: "rgba(0,0,0,0.09)" }} />
-            <div className="rounded mb-3" style={{ width: "50%", height: 5, background: "rgba(0,0,0,0.06)" }} />
-            <div className="flex gap-1.5">
-              <div className="rounded-lg px-2 py-1" style={{ background: `linear-gradient(135deg,${accent},${accent2})`, fontSize: 7, color: "#fff", fontWeight: 700 }}>Get Started</div>
-              <div className="rounded-lg px-2 py-1" style={{ border: `1px solid rgba(0,0,0,0.12)`, fontSize: 7, color: "rgba(0,0,0,0.5)" }}>Learn More</div>
-            </div>
-          </div>
-          <div className="rounded-xl" style={{ width: 60, height: 50, background: `linear-gradient(135deg,${accent}20,${accent2}15)`, border: `1px solid ${accent}25` }} />
-        </div>
-        {/* Cards row */}
-        <div className="px-3 pb-2 grid grid-cols-3 gap-1.5">
-          {[accent,accent2,"#F97316"].map((c,i) => (
-            <div key={i} className="rounded-lg p-2" style={{ background: `${c}08`, border: `1px solid ${c}18` }}>
-              <div className="w-4 h-4 rounded-lg mb-1" style={{ background: `${c}30` }} />
-              <div className="rounded mb-1" style={{ width: "80%", height: 4, background: `${c}50` }} />
-              <div className="rounded" style={{ width: "60%", height: 3, background: "rgba(0,0,0,0.08)" }} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── Shopify Store ── */
+/* ── 7. Shopify Fashion Store ── */
 export function ShopifyMockup({ accent, accent2 }: MockupProps) {
   return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#e8ecf0", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <div className="flex-1 mx-1 rounded" style={{ height: 6, background: "rgba(0,0,0,0.1)" }} />
-      </div>
-      <div style={{ background: "#ffffff" }}>
-        {/* Store nav */}
-        <div className="flex items-center justify-between px-2 py-1.5" style={{ borderBottom: "1px solid rgba(0,0,0,0.05)" }}>
-          <div className="rounded" style={{ width: 48, height: 7, background: `${accent}80` }} />
+    <DeviceFrame url="store.evercodestudio.com" accent={accent}>
+      <div className="bg-white" style={{ minHeight: 118 }}>
+        <div
+          className="flex items-center justify-between px-2 py-1"
+          style={{ borderBottom: "1px solid rgba(13,14,21,0.05)" }}
+        >
+          <div className="h-1.5 w-10 rounded" style={{ background: accent }} />
           <div className="flex gap-1.5">
-            {["Shop","Collections","About","Sale"].map(l => <span key={l} style={{ fontSize: 7, color: "rgba(0,0,0,0.4)" }}>{l}</span>)}
+            {["Shop", "New In", "Sale"].map((l) => (
+              <span key={l} style={{ fontSize: 6, color: "rgba(13,14,21,0.4)" }}>
+                {l}
+              </span>
+            ))}
           </div>
-          <div className="flex gap-1.5">
-            <div className="w-5 h-5 rounded flex items-center justify-center" style={{ background: "rgba(0,0,0,0.06)" }}>🔍</div>
-            <div className="w-5 h-5 rounded flex items-center justify-center" style={{ background: "rgba(0,0,0,0.06)" }}>🛒</div>
-          </div>
+          <Pill text="Cart (2)" color={accent2} />
         </div>
-        {/* Product grid */}
-        <div className="p-2 grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-3 gap-1 p-1.5">
           {[
-            { name: "Silk Dress", price: "₹4,299", badge: "New", color: accent  },
-            { name: "Linen Top",  price: "₹1,899", badge: "−20%",color: accent2 },
-            { name: "Denim Jkt",  price: "₹3,599", badge: "",    color: "#7C3AED" },
+            { name: "Silk Midi Dress", price: "₹4,299", badge: "New" },
+            { name: "Linen Blazer", price: "₹3,899", badge: "−20%" },
+            { name: "Cotton Trousers", price: "₹1,899", badge: "" },
           ].map((p) => (
-            <div key={p.name} className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.06)" }}>
-              <div className="relative flex items-center justify-center" style={{ height: 36, background: `${p.color}12` }}>
-                <div className="rounded-lg" style={{ width: 20, height: 24, background: `${p.color}35` }} />
+            <div
+              key={p.name}
+              className="overflow-hidden rounded-lg"
+              style={{ border: "1px solid rgba(13,14,21,0.06)" }}
+            >
+              <div
+                className="relative flex h-8 items-center justify-center"
+                style={{ background: `${accent}10` }}
+              >
+                <div className="h-5 w-4 rounded" style={{ background: `${accent}30` }} />
                 {p.badge && (
-                  <span className="absolute top-1 right-1 px-1 rounded" style={{ fontSize: 6, fontWeight: 700, background: p.color, color: "#fff" }}>
+                  <span
+                    className="absolute top-0.5 right-0.5 rounded px-0.5"
+                    style={{ fontSize: 5, fontWeight: 700, background: accent, color: "#fff" }}
+                  >
                     {p.badge}
                   </span>
                 )}
               </div>
               <div className="p-1">
-                <p style={{ fontSize: 7, color: "#0D0E15", fontWeight: 600 }}>{p.name}</p>
-                <p style={{ fontSize: 7, color: p.color, fontWeight: 700 }}>{p.price}</p>
+                <p style={{ fontSize: 6, fontWeight: 600, color: "#0D0E15" }}>{p.name}</p>
+                <p style={{ fontSize: 6, fontWeight: 700, color: accent }}>{p.price}</p>
               </div>
             </div>
           ))}
         </div>
-        {/* Cart preview */}
-        <div className="mx-2 mb-2 rounded-lg p-1.5" style={{ background: `${accent}08`, border: `1px solid ${accent}18` }}>
-          <div className="flex items-center justify-between">
-            <span style={{ fontSize: 7, color: "rgba(13,14,21,0.5)" }}>Cart (2 items)</span>
-            <div className="rounded-lg px-2" style={{ background: `linear-gradient(135deg,${accent},${accent2})`, fontSize: 7, fontWeight: 700, color: "#fff", padding: "2px 8px" }}>
-              Checkout ₹6,198
-            </div>
-          </div>
+        <div
+          className="mx-1.5 mb-1.5 flex items-center justify-between rounded-lg px-2 py-1"
+          style={{ background: `${accent}08`, border: `1px solid ${accent}15` }}
+        >
+          <span style={{ fontSize: 6, color: "rgba(13,14,21,0.5)" }}>Checkout</span>
+          <span style={{ fontSize: 7, fontWeight: 700, color: accent }}>₹6,198 →</span>
         </div>
       </div>
-    </div>
+    </DeviceFrame>
   );
 }
 
-/* ── WordPress CMS ── */
-export function WordPressMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#23282d" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#1d2327", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <div className="flex-1 mx-1 rounded" style={{ height: 6, background: "rgba(255,255,255,0.1)" }} />
-      </div>
-      <div className="flex" style={{ minHeight: 90 }}>
-        <div className="flex flex-col py-2 px-1.5 gap-1" style={{ width: 64, background: "#1d2327", borderRight: "1px solid rgba(255,255,255,0.06)" }}>
-          <div className="rounded px-1.5 py-1" style={{ background: `${accent}25`, fontSize: 6, color: accent, fontWeight: 700 }}>Dashboard</div>
-          {["Posts","Pages","Media","Comments","Appearance","Plugins","Settings"].map(l => (
-            <div key={l} className="rounded px-1.5 py-0.5" style={{ fontSize: 6, color: "rgba(255,255,255,0.45)" }}>{l}</div>
-          ))}
-        </div>
-        <div className="flex-1 p-2 flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <p style={{ fontSize: 8, fontWeight: 700, color: "#ffffff" }}>WordPress Dashboard</p>
-            <div className="rounded px-1.5 py-0.5" style={{ background: `linear-gradient(135deg,${accent},${accent2})`, fontSize: 7, color: "#fff", fontWeight: 700 }}>
-              + New Post
-            </div>
-          </div>
-          <div className="grid grid-cols-4 gap-1">
-            {[
-              { l: "Posts",    v: "148", c: accent  },
-              { l: "Pages",    v: "32",  c: accent2 },
-              { l: "Comments", v: "84",  c: "#22C55E" },
-              { l: "Users",    v: "12",  c: "#F97316" },
-            ].map(k => (
-              <div key={k.l} className="rounded-lg p-1.5" style={{ background: `${k.c}18`, border: `1px solid ${k.c}28` }}>
-                <p style={{ fontSize: 6, color: "rgba(255,255,255,0.4)" }}>{k.l}</p>
-                <p style={{ fontSize: 13, fontWeight: 800, color: k.c }}>{k.v}</p>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-lg p-1.5" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
-            <p style={{ fontSize: 7, color: "rgba(255,255,255,0.45)", marginBottom: 3 }}>Recent Posts</p>
-            {["Product Launch 2025","Summer Collection Live","Team Expansion Update"].map((t, i) => (
-              <div key={i} className="flex items-center gap-1.5 py-0.5">
-                <div className="w-1 h-1 rounded-full" style={{ background: i === 0 ? accent : "rgba(255,255,255,0.2)" }} />
-                <span style={{ fontSize: 7, color: "rgba(255,255,255,0.55)" }}>{t}</span>
-                <Pill text={i === 0 ? "Published" : i === 1 ? "Draft" : "Scheduled"} color={i === 0 ? "#22C55E" : i === 1 ? accent2 : "#F97316"} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── API Integration ── */
+/* ── 8. API Ecosystem (no code) ── */
 export function APIMockup({ accent, accent2 }: MockupProps) {
-  const endpoints = [
-    { method: "GET",    path: "/api/v1/orders",    status: "200", color: "#22C55E" },
-    { method: "POST",   path: "/api/v1/customers", status: "201", color: accent    },
-    { method: "PUT",    path: "/api/v1/products",  status: "200", color: accent2   },
-    { method: "DELETE", path: "/api/v1/cache",     status: "204", color: "#F97316" },
+  const nodes = [
+    { label: "ERP", x: 50, y: 18, c: accent },
+    { label: "Payments", x: 18, y: 50, c: "#22C55E" },
+    { label: "CRM", x: 82, y: 50, c: accent2 },
+    { label: "Cloud", x: 35, y: 82, c: "#7C3AED" },
+    { label: "Warehouse", x: 65, y: 82, c: "#F97316" },
   ];
   return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#0f172a" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#1e293b", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <span style={{ fontSize: 8, color: "rgba(255,255,255,0.35)", marginLeft: 4 }}>API Documentation</span>
-      </div>
-      <div className="p-3 flex flex-col gap-2">
-        <div className="flex items-center justify-between mb-1">
-          <p style={{ fontSize: 9, fontWeight: 700, color: accent }}>Evercode API v1.0</p>
-          <Pill text="REST · JSON" color={accent2} />
-        </div>
-        {endpoints.map((e) => (
-          <div key={e.path} className="flex items-center gap-2 rounded-lg px-2 py-1.5" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
-            <span className="rounded px-1.5 py-0.5" style={{ fontSize: 7, fontWeight: 800, background: `${e.color}22`, color: e.color, minWidth: 36, textAlign: "center" }}>
-              {e.method}
-            </span>
-            <span style={{ fontSize: 8, color: "rgba(255,255,255,0.6)", flex: 1, fontFamily: "monospace" }}>{e.path}</span>
-            <span className="rounded" style={{ fontSize: 7, fontWeight: 700, color: e.color }}>{e.status}</span>
-          </div>
-        ))}
-        <div className="rounded-lg p-2 mt-1" style={{ background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.06)" }}>
-          <span style={{ fontSize: 7, color: "#22C55E", fontFamily: "monospace" }}>{"{"} </span>
-          <span style={{ fontSize: 7, color: accent, fontFamily: "monospace" }}>"status"</span>
-          <span style={{ fontSize: 7, color: "rgba(255,255,255,0.5)", fontFamily: "monospace" }}>: </span>
-          <span style={{ fontSize: 7, color: "#22C55E", fontFamily: "monospace" }}>"success"</span>
-          <span style={{ fontSize: 7, color: "#22C55E", fontFamily: "monospace" }}>, "data"</span>
-          <span style={{ fontSize: 7, color: "rgba(255,255,255,0.3)", fontFamily: "monospace" }}>: [{"{"}...{"}"}] {"}"}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── Brand Identity ── */
-export function BrandMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc", padding: 12 }}>
-      <p style={{ fontSize: 8, fontWeight: 600, color: "rgba(13,14,21,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.1em" }}>Brand Identity System</p>
-      <div className="flex gap-2 mb-3">
-        {/* Logo mark */}
-        <div className="rounded-xl flex items-center justify-center flex-shrink-0" style={{ width: 50, height: 50, background: `linear-gradient(135deg, ${accent}, ${accent2})`, boxShadow: `0 8px 24px ${accent}40` }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <rect x="4" y="4" width="16" height="4" rx="2" fill="white" fillOpacity="0.9" />
-            <rect x="4" y="10" width="11" height="4" rx="2" fill="white" fillOpacity="0.7" />
-            <rect x="4" y="16" width="7" height="4" rx="2" fill="white" fillOpacity="0.5" />
-          </svg>
-        </div>
-        <div className="flex flex-col gap-1">
-          <div className="rounded" style={{ width: 80, height: 8, background: `${accent}70` }} />
-          <div className="rounded" style={{ width: 55, height: 5, background: "rgba(13,14,21,0.15)" }} />
-        </div>
-      </div>
-      {/* Color palette */}
-      <div className="flex gap-1 mb-2">
-        {[accent, accent2, "#0D0E15", "#F8F9FA", "#EC4899", "#F97316"].map((c, i) => (
-          <div key={i} className="rounded-lg flex-1" style={{ height: 20, background: c, border: "1px solid rgba(0,0,0,0.07)" }} />
-        ))}
-      </div>
-      {/* Typography */}
-      <div className="rounded-lg p-2" style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.06)" }}>
-        <p style={{ fontSize: 12, fontWeight: 800, color: "#0D0E15", lineHeight: 1 }}>Aa</p>
-        <p style={{ fontSize: 7, color: "rgba(13,14,21,0.4)", marginTop: 2 }}>Inter · Bold · Headings</p>
-        <div className="flex gap-1 mt-1.5">
-          {[8, 6, 5, 4].map((s) => <div key={s} className="rounded" style={{ flex: 1, height: s, background: "rgba(0,0,0,0.08)" }} />)}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── UI/UX Design ── */
-export function UIUXMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#e8ecf0", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <span style={{ fontSize: 7, color: "rgba(0,0,0,0.4)", marginLeft: 4 }}>Figma — Mobile App Design</span>
-      </div>
-      <div className="flex gap-2 p-2">
-        {/* Layers panel */}
-        <div className="flex flex-col gap-1" style={{ width: 56 }}>
-          <p style={{ fontSize: 6, color: "rgba(0,0,0,0.35)", fontWeight: 600 }}>LAYERS</p>
-          {["Frame 1","Header","Nav Bar","Hero Card","CTA Button","Footer"].map((l, i) => (
-            <div key={l} className="flex items-center gap-1 rounded px-1 py-0.5" style={{ background: i === 0 ? `${accent}12` : "transparent" }}>
-              <div className="w-1.5 h-1.5 rounded-sm" style={{ background: i === 0 ? accent : "rgba(0,0,0,0.15)" }} />
-              <span style={{ fontSize: 6, color: i === 0 ? accent : "rgba(0,0,0,0.45)" }}>{l}</span>
-            </div>
+    <DeviceFrame url="integrations.evercodestudio.com" accent={accent}>
+      <div className="relative p-2" style={{ minHeight: 118, background: "#fafbfc" }}>
+        <p style={{ fontSize: 7, fontWeight: 700, color: "#0D0E15", marginBottom: 4 }}>Integration Hub</p>
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="api-line" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={accent} stopOpacity="0.2" />
+              <stop offset="100%" stopColor={accent2} stopOpacity="0.4" />
+            </linearGradient>
+          </defs>
+          {[
+            [50, 18, 18, 50],
+            [50, 18, 82, 50],
+            [50, 18, 35, 82],
+            [50, 18, 65, 82],
+            [18, 50, 35, 82],
+            [82, 50, 65, 82],
+          ].map(([x1, y1, x2, y2], i) => (
+            <line
+              key={i}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="url(#api-line)"
+              strokeWidth="0.4"
+              strokeDasharray="2 2"
+            />
           ))}
+        </svg>
+        <div
+          className="absolute rounded-xl px-2 py-1"
+          style={{
+            left: "50%",
+            top: "18%",
+            transform: "translate(-50%, -50%)",
+            background: "rgba(255,255,255,0.95)",
+            border: `1px solid ${accent}30`,
+            boxShadow: `0 4px 12px ${accent}15`,
+            fontSize: 7,
+            fontWeight: 700,
+            color: accent,
+          }}
+        >
+          API Gateway
         </div>
-        {/* Canvas */}
-        <div className="flex-1 rounded-xl overflow-hidden" style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.08)", minHeight: 90 }}>
-          <div className="h-full p-2 flex flex-col gap-1">
-            <div className="rounded-lg" style={{ height: 16, background: `linear-gradient(135deg,${accent}20,${accent2}15)`, border: `1px solid ${accent}22` }} />
-            <div className="grid grid-cols-2 gap-1 flex-1">
-              <div className="rounded-lg" style={{ background: `${accent}12`, border: `1px solid ${accent}18` }} />
-              <div className="rounded-lg" style={{ background: `${accent2}10`, border: `1px solid ${accent2}15` }} />
-            </div>
-            <div className="rounded-lg" style={{ height: 12, background: `linear-gradient(135deg,${accent},${accent2})` }} />
-          </div>
-        </div>
-        {/* Properties */}
-        <div className="flex flex-col gap-1" style={{ width: 56 }}>
-          <p style={{ fontSize: 6, color: "rgba(0,0,0,0.35)", fontWeight: 600 }}>DESIGN</p>
-          {[["W","375 px"],["H","812 px"],["R","20"],["Opacity","100%"]].map(([l, v]) => (
-            <div key={l as string} className="flex flex-col gap-0.5">
-              <span style={{ fontSize: 5, color: "rgba(0,0,0,0.3)" }}>{l}</span>
-              <div className="rounded px-1 py-0.5" style={{ background: "#f1f5f9", fontSize: 6, color: "#0D0E15", fontWeight: 600 }}>{v}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── Logo Design ── */
-export function LogoMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden p-3" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc" }}>
-      <p style={{ fontSize: 8, fontWeight: 600, color: "rgba(13,14,21,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.1em" }}>Logo Variants</p>
-      <div className="grid grid-cols-2 gap-2">
-        {[
-          { bg: "#ffffff", border: true,  label: "Light"    },
-          { bg: "#0D0E15", border: false, label: "Dark"     },
-          { bg: `linear-gradient(135deg,${accent},${accent2})`, border: false, label: "Gradient" },
-          { bg: "#f1f5f9", border: true,  label: "Minimal"  },
-        ].map((v) => (
+        {nodes.map((n) => (
           <div
-            key={v.label}
-            className="rounded-xl flex items-center justify-center flex-col gap-1"
-            style={{ height: 40, background: v.bg, border: v.border ? "1px solid rgba(0,0,0,0.08)" : "none" }}
+            key={n.label}
+            className="absolute rounded-lg px-1.5 py-1 text-center"
+            style={{
+              left: `${n.x}%`,
+              top: `${n.y}%`,
+              transform: "translate(-50%, -50%)",
+              background: "rgba(255,255,255,0.95)",
+              border: `1px solid ${n.c}30`,
+              boxShadow: "0 2px 8px rgba(13,14,21,0.06)",
+              fontSize: 6,
+              fontWeight: 600,
+              color: "#0D0E15",
+              minWidth: 36,
+            }}
           >
-            <div className="rounded flex items-center gap-1">
-              <div className="rounded-sm" style={{ width: 12, height: 10, background: v.label === "Dark" ? accent : v.label === "Gradient" ? "rgba(255,255,255,0.8)" : accent }} />
-              <div className="rounded" style={{ width: 24, height: 5, background: v.label === "Dark" ? "rgba(255,255,255,0.7)" : v.label === "Gradient" ? "rgba(255,255,255,0.85)" : "rgba(13,14,21,0.4)" }} />
-            </div>
-            <p style={{ fontSize: 6, color: v.label === "Dark" || v.label === "Gradient" ? "rgba(255,255,255,0.5)" : "rgba(13,14,21,0.35)" }}>{v.label}</p>
+            {n.label}
           </div>
         ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Social Media Design ── */
-export function SocialMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden p-2.5" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc" }}>
-      <div className="flex items-center justify-between mb-2">
-        <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>Content Calendar</p>
-        <Pill text="July 2025" color={accent} />
-      </div>
-      <div className="grid grid-cols-3 gap-1.5">
-        {[
-          { type: "Reel",     color: accent,   emoji: "🎬", likes: "2.4K" },
-          { type: "Carousel", color: accent2,  emoji: "📸", likes: "1.8K" },
-          { type: "Story",    color: "#EC4899",emoji: "⭐", likes: "3.1K" },
-          { type: "Post",     color: "#F97316",emoji: "💡", likes: "945"  },
-          { type: "Reel",     color: accent,   emoji: "🚀", likes: "5.2K" },
-          { type: "Collab",   color: accent2,  emoji: "🤝", likes: "2.7K" },
-        ].map((p, i) => (
-          <div key={i} className="rounded-xl flex flex-col items-center justify-center gap-0.5 py-2" style={{ background: `${p.color}12`, border: `1px solid ${p.color}22` }}>
-            <span style={{ fontSize: 14 }}>{p.emoji}</span>
-            <p style={{ fontSize: 6, color: p.color, fontWeight: 700 }}>{p.type}</p>
-            <p style={{ fontSize: 6, color: "rgba(13,14,21,0.4)" }}>♥ {p.likes}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-2 flex items-center gap-1.5 rounded-lg px-2 py-1.5" style={{ background: `${accent}08`, border: `1px solid ${accent}18` }}>
-        <span style={{ fontSize: 8 }}>📊</span>
-        <span style={{ fontSize: 7, color: "rgba(13,14,21,0.55)" }}>Avg reach</span>
-        <span style={{ fontSize: 8, fontWeight: 700, color: accent, marginLeft: "auto" }}>48.2K / post</span>
-      </div>
-    </div>
-  );
-}
-
-/* ── Video Editing ── */
-export function VideoMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#0f172a" }}>
-      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ background: "#1e293b", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        {["#ff5f57","#ffbd2e","#28c840"].map(c => <div key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />)}
-        <span style={{ fontSize: 7, color: "rgba(255,255,255,0.35)", marginLeft: 4 }}>DaVinci Resolve — Brand Film</span>
-      </div>
-      {/* Preview */}
-      <div className="mx-3 mt-3 rounded-xl flex items-center justify-center" style={{ height: 48, background: `linear-gradient(135deg,${accent}20,${accent2}15)`, border: `1px solid ${accent}25` }}>
-        <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: `linear-gradient(135deg,${accent},${accent2})`, boxShadow: `0 0 16px ${accent}60` }}>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="white"><path d="M4 2l7 4-7 4z"/></svg>
+        <div className="absolute bottom-2 left-2 right-2 flex justify-center gap-2">
+          <Pill text="REST" color={accent} />
+          <Pill text="Webhooks" color={accent2} />
+          <Pill text="Secure" color="#22C55E" />
         </div>
       </div>
-      {/* Timeline */}
-      <div className="px-3 py-2">
-        <div className="flex items-center justify-between mb-2">
-          <span style={{ fontSize: 7, color: "rgba(255,255,255,0.4)" }}>00:00:00:00</span>
-          <span style={{ fontSize: 7, color: "rgba(255,255,255,0.4)" }}>02:34:00:00</span>
+    </DeviceFrame>
+  );
+}
+
+/* ── 9. Maintenance & Support ── */
+export function MaintenanceMockup({ accent, accent2 }: MockupProps) {
+  return (
+    <DeviceFrame url="monitor.evercodestudio.com" accent={accent}>
+      <div className="p-2" style={{ minHeight: 118 }}>
+        <div className="mb-1.5 flex items-center justify-between">
+          <p style={{ fontSize: 8, fontWeight: 700, color: "#0D0E15" }}>System Health</p>
+          <Pill text="All systems operational" color="#22C55E" />
         </div>
-        {[
-          { label: "V1 · Main Video", color: accent,  segments: [5,15,10,18,8,12] },
-          { label: "V2 · B-Roll",     color: accent2, segments: [8,5,12,6,14,9]  },
-          { label: "A1 · Music",      color: "#22C55E",segments: [40] },
-          { label: "T1 · Captions",   color: "#F97316",segments: [5,8,6,7,5,6,7] },
-        ].map((track) => (
-          <div key={track.label} className="flex items-center gap-1.5 mb-1">
-            <span style={{ fontSize: 6, color: "rgba(255,255,255,0.35)", width: 52, flexShrink: 0 }}>{track.label}</span>
-            <div className="flex gap-0.5 flex-1">
-              {track.segments.map((w, i) => (
-                <div key={i} className="rounded-sm" style={{ flex: w, height: 10, background: `${track.color}${i % 2 === 0 ? "99" : "55"}` }} />
-              ))}
+        <div className="mb-1.5 grid grid-cols-3 gap-1">
+          <KpiCard label="Uptime" value="99.97%" color="#22C55E" />
+          <KpiCard label="Response" value="142ms" color={accent} />
+          <KpiCard label="Open Issues" value="1" color="#F97316" />
+        </div>
+        <div className="flex gap-1.5">
+          <div
+            className="flex-1 rounded-lg p-1.5"
+            style={{ background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+          >
+            <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 2 }}>Deployments</p>
+            {[
+              ["v2.4.1", "Production", "#22C55E"],
+              ["v2.4.0", "Staging", accent],
+            ].map(([v, env, c]) => (
+              <div key={v as string} className="flex items-center justify-between py-0.5">
+                <span style={{ fontSize: 6, color: "#0D0E15" }}>{v}</span>
+                <Pill text={env as string} color={c as string} />
+              </div>
+            ))}
+          </div>
+          <div
+            className="rounded-lg p-1.5"
+            style={{ width: 64, background: "#fff", border: "1px solid rgba(13,14,21,0.06)" }}
+          >
+            <p style={{ fontSize: 6.5, fontWeight: 600, color: "#0D0E15", marginBottom: 2 }}>Issues</p>
+            <div className="mb-1 rounded px-1 py-0.5" style={{ background: "#F9731608", fontSize: 5.5 }}>
+              #184 · API timeout
+            </div>
+            <div className="rounded px-1 py-0.5" style={{ background: "#22C55E08", fontSize: 5.5 }}>
+              #183 · Resolved
             </div>
           </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Motion Graphics ── */
-export function MotionMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden p-3" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#0f172a" }}>
-      <div className="flex items-center justify-between mb-3">
-        <p style={{ fontSize: 8, fontWeight: 700, color: "#ffffff" }}>Motion Library</p>
-        <Pill text="After Effects" color={accent} />
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        {[
-          { label: "Logo Reveal",  dur: "2.4s", color: accent,   frames: [0.3,0.6,0.9,0.7,0.4,0.8,1.0,0.5] },
-          { label: "Text Kinetic", dur: "5.0s", color: accent2,  frames: [0.5,0.8,0.4,1.0,0.7,0.3,0.9,0.6] },
-          { label: "Brand Intro",  dur: "3.2s", color: "#EC4899",frames: [0.2,0.5,1.0,0.8,0.6,0.4,0.7,0.9] },
-          { label: "Social Reel",  dur: "0.9s", color: "#F97316",frames: [0.8,1.0,0.6,0.9,0.3,0.7,0.5,0.4] },
-        ].map((item) => (
-          <div key={item.label} className="rounded-xl p-2" style={{ background: `${item.color}14`, border: `1px solid ${item.color}22` }}>
-            <div className="flex items-end gap-0.5 mb-1.5" style={{ height: 18 }}>
-              {item.frames.map((h, i) => (
-                <div key={i} className="flex-1 rounded-sm" style={{ height: `${h * 100}%`, background: item.color, opacity: 0.7 + h * 0.3 }} />
-              ))}
-            </div>
-            <p style={{ fontSize: 7, color: item.color, fontWeight: 700 }}>{item.label}</p>
-            <p style={{ fontSize: 6, color: "rgba(255,255,255,0.3)" }}>{item.dur}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Poster ── */
-export function PosterMockup({ accent, accent2 }: MockupProps) {
-  return (
-    <div className="rounded-xl overflow-hidden p-3" style={{ border: "1px solid rgba(0,0,0,0.08)", background: "#f8fafc" }}>
-      <p style={{ fontSize: 8, fontWeight: 600, color: "rgba(13,14,21,0.4)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.1em" }}>Print Design</p>
-      <div className="grid grid-cols-3 gap-2">
-        {[
-          { label: "Event Poster",  bg: `linear-gradient(145deg,${accent}20,${accent2}15)`, border: accent  },
-          { label: "Brochure",      bg: `linear-gradient(145deg,#f5f3ff,#ede8ff)`,            border: "#7C3AED" },
-          { label: "Business Card", bg: `linear-gradient(145deg,#0f172a,#1e1b4b)`,             border: "#EC4899" },
-        ].map((p) => (
-          <div key={p.label} className="rounded-xl flex flex-col items-center justify-center gap-1" style={{ height: 60, background: p.bg, border: `1px solid ${p.border}25` }}>
-            <div className="rounded" style={{ width: 28, height: 4, background: p.border, opacity: 0.7 }} />
-            <div className="rounded" style={{ width: 20, height: 3, background: p.border, opacity: 0.45 }} />
-            <div className="rounded" style={{ width: 16, height: 2, background: p.border, opacity: 0.3 }} />
-            <p style={{ fontSize: 6, color: "rgba(13,14,21,0.45)", marginTop: 2 }}>{p.label}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-2 rounded-lg px-2 py-1.5" style={{ background: `${accent}08`, border: `1px solid ${accent}18` }}>
-        <div className="flex items-center justify-between">
-          <span style={{ fontSize: 7, color: "rgba(13,14,21,0.5)" }}>Print Ready · CMYK · 300 DPI</span>
-          <Pill text="PDF + SVG" color={accent} />
         </div>
       </div>
-    </div>
+    </DeviceFrame>
   );
 }
 
-/* ── Master map ── */
-type IconType = "erp"|"software"|"web"|"shopify"|"wordpress"|"api"|
-               "brand"|"uiux"|"logo"|"social"|"poster"|"video"|"motion";
+/* ── Dispatcher ── */
+type IconType =
+  | "erp"
+  | "software"
+  | "saas"
+  | "pos"
+  | "webapp"
+  | "website"
+  | "shopify"
+  | "api"
+  | "maintenance";
 
 const MAP: Record<IconType, React.ComponentType<MockupProps>> = {
-  erp:       ERPMockup,
-  software:  SoftwareMockup,
-  web:       WebMockup,
-  shopify:   ShopifyMockup,
-  wordpress: WordPressMockup,
-  api:       APIMockup,
-  brand:     BrandMockup,
-  uiux:      UIUXMockup,
-  logo:      LogoMockup,
-  social:    SocialMockup,
-  poster:    PosterMockup,
-  video:     VideoMockup,
-  motion:    MotionMockup,
+  erp: ERPMockup,
+  software: SoftwareMockup,
+  saas: SaaSMockup,
+  pos: POSMockup,
+  webapp: WebAppMockup,
+  website: WebsiteMockup,
+  shopify: ShopifyMockup,
+  api: APIMockup,
+  maintenance: MaintenanceMockup,
 };
 
 export function ServiceMockup({
-  type, accent, accent2,
+  type,
+  accent,
+  accent2,
 }: {
   type: IconType;
   accent: string;
   accent2: string;
 }) {
   const Comp = MAP[type] ?? ERPMockup;
-  return <Comp accent={accent} accent2={accent2} />;
+  return (
+    <div className="group">
+      <Comp accent={accent} accent2={accent2} />
+    </div>
+  );
 }

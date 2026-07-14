@@ -1,15 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { MockupDisplay } from "./BrowserMockup";
+import { ROUTES } from "@/constants/routes";
+import { POLISH, glassSurface } from "@/constants/polish";
 import type { Project } from "@/data/portfolio";
 
 const CATEGORY_LABELS: Record<string, string> = {
-  erp: "ERP & Enterprise",
+  erp: "ERP Systems",
+  pos: "POS & Operations",
   web: "Web & E-Commerce",
-  branding: "Branding & Logos",
-  video: "Video & Social Media",
+};
+
+const STATUS_COLORS: Record<string, string> = {
+  Completed: "#22C55E",
+  "Internal Product": "#EC4899",
+  "In Production": "#F97316",
 };
 
 function MetricBadge({ label, value, accent }: { label: string; value: string; accent: string }) {
@@ -31,6 +39,63 @@ function MetricBadge({ label, value, accent }: { label: string; value: string; a
         {label}
       </span>
     </div>
+  );
+}
+
+function StatusBadge({ status }: { status: string }) {
+  const color = STATUS_COLORS[status] ?? "#2563EB";
+  return (
+    <span
+      className="rounded-full px-2.5 py-1 text-xs font-medium"
+      style={{
+        background: `${color}10`,
+        color,
+        border: `1px solid ${color}22`,
+      }}
+    >
+      {status}
+    </span>
+  );
+}
+
+function CaseStudyLink({
+  project,
+  variant = "primary",
+  className = "",
+}: {
+  project: Project;
+  variant?: "primary" | "secondary";
+  className?: string;
+}) {
+  const href = `/portfolio/${project.slug}`;
+  if (variant === "secondary") {
+    return (
+      <Link
+        href={href}
+        className={`group/btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition-all duration-300 ${POLISH.focusRing} ${className}`}
+        style={{
+          background: `${project.accentColor}0d`,
+          color: project.accentColor,
+          border: `1px solid ${project.accentColor}22`,
+        }}
+      >
+        View Case Study
+        <ArrowUpRight size={14} className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+      </Link>
+    );
+  }
+  return (
+    <Link
+      href={href}
+      className={`group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-sm font-medium text-white transition-all duration-300 ${POLISH.focusRing} ${className}`}
+      style={{
+        background: `linear-gradient(135deg, ${project.accentColor}, ${project.accentColor2})`,
+        boxShadow: `0 6px 24px ${project.accentColor}35`,
+      }}
+    >
+      <span>View Case Study</span>
+      <ArrowUpRight size={15} className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+    </Link>
   );
 }
 
@@ -59,13 +124,10 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative rounded-2xl overflow-hidden"
-      style={{
-        background: "#ffffff",
-        border: "1px solid rgba(0,0,0,0.06)",
-        boxShadow: "0 4px 24px rgba(0,0,0,0.05)",
-      }}
+      className="group relative overflow-hidden rounded-2xl"
+      style={glassSurface({ accent: project.accentColor, opacity: 0.84, elevated: true })}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Gradient hover border */}
       <div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
@@ -82,7 +144,7 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
             {/* Header */}
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
                     className="px-2.5 py-1 rounded-full text-xs font-medium"
                     style={{
@@ -93,8 +155,13 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
                   >
                     {CATEGORY_LABELS[project.category]}
                   </span>
+                  <StatusBadge status={project.status} />
                   <span className="text-xs text-[#0D0E15]/35">{project.year}</span>
                 </div>
+                <p className="text-xs text-[#0D0E15]/40">
+                  {project.client}
+                  {project.clientType === "internal" && " · Developed by Evercode Studio"}
+                </p>
                 <h2
                   className="text-2xl lg:text-3xl text-[#0D0E15] leading-tight"
                   style={{ fontWeight: 700 }}
@@ -110,10 +177,49 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
               </div>
             </div>
 
-            {/* Description */}
+            {/* Overview */}
             <p className="text-[#0D0E15]/60 leading-relaxed text-sm">
               {project.description}
             </p>
+
+            {/* Problem & Solution */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div
+                className="rounded-xl p-3"
+                style={{ background: "rgba(13,14,21,0.02)", border: "1px solid rgba(13,14,21,0.06)" }}
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#0D0E15]/40 mb-1">
+                  Business Problem
+                </p>
+                <p className="text-xs text-[#0D0E15]/60 leading-relaxed line-clamp-4">{project.problem}</p>
+              </div>
+              <div
+                className="rounded-xl p-3"
+                style={{ background: `${project.accentColor}05`, border: `1px solid ${project.accentColor}12` }}
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wider mb-1" style={{ color: project.accentColor }}>
+                  Solution
+                </p>
+                <p className="text-xs text-[#0D0E15]/60 leading-relaxed line-clamp-4">{project.solution}</p>
+              </div>
+            </div>
+
+            {/* Features preview */}
+            <div className="flex flex-wrap gap-1.5">
+              {project.features.slice(0, 4).map((f) => (
+                <span
+                  key={f}
+                  className="rounded-full px-2 py-0.5 text-[11px]"
+                  style={{
+                    background: `${project.accentColor}08`,
+                    color: "rgba(13,14,21,0.55)",
+                    border: `1px solid ${project.accentColor}15`,
+                  }}
+                >
+                  {f}
+                </span>
+              ))}
+            </div>
 
             {/* Tech stack */}
             <div className="flex flex-wrap gap-2">
@@ -148,24 +254,15 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
           </div>
 
           {/* CTA */}
-          <div className="flex gap-3">
-            <button
-              className="group/btn relative inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-white overflow-hidden transition-all duration-200"
-              style={{
-                background: `linear-gradient(135deg, ${project.accentColor}, ${project.accentColor2})`,
-                boxShadow: `0 6px 24px ${project.accentColor}35`,
-              }}
-            >
-              <span>View Case Study</span>
-              <ArrowUpRight size={15} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
-            </button>
-            <button
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#0D0E15]/60 hover:text-[#0D0E15] transition-colors duration-200"
-              style={{ border: "1px solid rgba(13,14,21,0.1)" }}
+          <div className="flex flex-wrap gap-3">
+            <CaseStudyLink project={project} />
+            <Link
+              href={ROUTES.contact}
+              className="inline-flex items-center gap-2 rounded-xl border border-black/10 px-5 py-3 text-sm font-medium text-[#0D0E15]/60 transition-colors hover:text-[#0D0E15]"
             >
               <ExternalLink size={14} />
-              <span>Live Site</span>
-            </button>
+              <span>Discuss Project</span>
+            </Link>
           </div>
         </div>
 
@@ -202,14 +299,11 @@ export function StandardCard({ project, index }: { project: Project; index: numb
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: (index % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
-      className="group relative flex flex-col rounded-2xl overflow-hidden"
-      style={{
-        background: "#ffffff",
-        border: "1px solid rgba(0,0,0,0.06)",
-        boxShadow: "0 2px 16px rgba(0,0,0,0.04)",
-      }}
+      whileHover={POLISH.hoverLiftSubtle}
+      className="group relative flex flex-col overflow-hidden rounded-2xl"
+      style={glassSurface({ accent: project.accentColor, opacity: 0.82 })}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Hover border glow */}
       <div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
@@ -238,19 +332,22 @@ export function StandardCard({ project, index }: { project: Project; index: numb
       </div>
 
       {/* Card body */}
-      <div className="flex flex-col flex-1 p-6 gap-4">
+      <div className="relative flex flex-1 flex-col gap-4 p-6 sm:gap-5 sm:p-7">
         {/* Category + year */}
         <div className="flex items-center justify-between">
-          <span
-            className="px-2.5 py-1 rounded-full text-xs font-medium"
-            style={{
-              background: `${project.accentColor}10`,
-              color: project.accentColor,
-              border: `1px solid ${project.accentColor}22`,
-            }}
-          >
-            {CATEGORY_LABELS[project.category]}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className="px-2.5 py-1 rounded-full text-xs font-medium"
+              style={{
+                background: `${project.accentColor}10`,
+                color: project.accentColor,
+                border: `1px solid ${project.accentColor}22`,
+              }}
+            >
+              {CATEGORY_LABELS[project.category]}
+            </span>
+            <StatusBadge status={project.status} />
+          </div>
           <span className="text-xs text-[#0D0E15]/35">{project.year}</span>
         </div>
 
@@ -262,12 +359,24 @@ export function StandardCard({ project, index }: { project: Project; index: numb
           <p className="text-xs font-medium" style={{ color: project.accentColor }}>
             {project.tagline}
           </p>
+          <p className="mt-1 text-[11px] text-[#0D0E15]/40">{project.client}</p>
         </div>
 
-        {/* Description */}
-        <p className="text-sm text-[#0D0E15]/55 leading-relaxed">
+        {/* Overview */}
+        <p className={`line-clamp-3 ${POLISH.type.body}`}>
           {project.description}
         </p>
+
+        {/* Problem */}
+        <div
+          className="rounded-lg p-3"
+          style={{ background: "rgba(13,14,21,0.02)", border: "1px solid rgba(13,14,21,0.05)" }}
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#0D0E15]/40 mb-1">
+            Business Problem
+          </p>
+          <p className="text-xs text-[#0D0E15]/55 leading-relaxed line-clamp-2">{project.problem}</p>
+        </div>
 
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
@@ -284,30 +393,7 @@ export function StandardCard({ project, index }: { project: Project; index: numb
         {/* Spacer */}
         <div className="flex-1" />
 
-        {/* CTA */}
-        <button
-          className="group/btn w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium transition-all duration-200"
-          style={{
-            background: `${project.accentColor}0d`,
-            color: project.accentColor,
-            border: `1px solid ${project.accentColor}22`,
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = `linear-gradient(135deg, ${project.accentColor}, ${project.accentColor2})`;
-            (e.currentTarget as HTMLElement).style.color = "#ffffff";
-            (e.currentTarget as HTMLElement).style.boxShadow = `0 6px 20px ${project.accentColor}30`;
-            (e.currentTarget as HTMLElement).style.border = "1px solid transparent";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.background = `${project.accentColor}0d`;
-            (e.currentTarget as HTMLElement).style.color = project.accentColor;
-            (e.currentTarget as HTMLElement).style.boxShadow = "none";
-            (e.currentTarget as HTMLElement).style.border = `1px solid ${project.accentColor}22`;
-          }}
-        >
-          View Case Study
-          <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
-        </button>
+        <CaseStudyLink project={project} variant="secondary" />
       </div>
     </motion.article>
   );
@@ -325,13 +411,9 @@ export function WideCard({ project, index }: { project: Project; index: number }
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className="group relative rounded-2xl overflow-hidden grid md:grid-cols-5 gap-0"
-      style={{
-        background: "#ffffff",
-        border: "1px solid rgba(0,0,0,0.06)",
-        boxShadow: "0 2px 16px rgba(0,0,0,0.04)",
-        minHeight: 280,
-      }}
+      style={glassSurface({ accent: project.accentColor, elevated: true, opacity: 0.84 })}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Hover border */}
       <div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
@@ -475,16 +557,7 @@ export function WideCard({ project, index }: { project: Project; index: number }
               <MetricBadge key={m.label} label={m.label} value={m.value} accent={project.accentColor} />
             ))}
           </div>
-          <button
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium text-white transition-all duration-200"
-            style={{
-              background: `linear-gradient(135deg, ${project.accentColor}, ${project.accentColor2})`,
-              boxShadow: `0 4px 16px ${project.accentColor}30`,
-            }}
-          >
-            View Case Study
-            <ArrowUpRight size={14} />
-          </button>
+          <CaseStudyLink project={project} variant="primary" className="w-full justify-center" />
         </div>
       </div>
     </motion.article>
@@ -503,12 +576,9 @@ export function VideoCard({ project, index }: { project: Project; index: number 
       transition={{ duration: 0.55, delay: (index % 3) * 0.07, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
       className="group relative flex flex-col rounded-2xl overflow-hidden"
-      style={{
-        background: "#ffffff",
-        border: "1px solid rgba(0,0,0,0.06)",
-        boxShadow: "0 2px 16px rgba(0,0,0,0.04)",
-      }}
+      style={glassSurface({ accent: project.accentColor, elevated: true, opacity: 0.84 })}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Video thumbnail */}
       <div
         className="relative overflow-hidden flex-shrink-0"
@@ -617,16 +687,7 @@ export function VideoCard({ project, index }: { project: Project; index: number 
           ))}
         </div>
 
-        <button
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium text-white"
-          style={{
-            background: `linear-gradient(135deg, ${accent}, ${accent2})`,
-            boxShadow: `0 4px 16px ${accent}30`,
-          }}
-        >
-          View Case Study
-          <ArrowUpRight size={14} />
-        </button>
+        <CaseStudyLink project={project} variant="primary" className="w-full justify-center" />
       </div>
     </motion.article>
   );

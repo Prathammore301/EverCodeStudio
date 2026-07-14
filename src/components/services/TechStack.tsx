@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { TECH_STACK } from "@/data/services";
+import { POLISH, glassSurface } from "@/constants/polish";
+import React from "react";
 
 /* ── Inline SVG logos ── */
 function ReactLogo({ color }: { color: string }) {
@@ -57,7 +59,7 @@ function WordPressLogo({ color }: { color: string }) {
   );
 }
 
-function FigmaLogo({ color }: { color: string }) {
+function _FigmaLogo({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
       <rect x="6" y="2" width="6" height="6" rx="3" fill={color} fillOpacity="0.7" />
@@ -77,20 +79,94 @@ function GitHubLogo({ color }: { color: string }) {
   );
 }
 
-type LogoKey = "react" | "nextjs" | "nodejs" | "laravel" | "shopify" | "wordpress" | "figma" | "github";
+function TypeScriptLogo({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="32" height="32" fill={color}>
+      <rect x="2" y="2" width="20" height="20" rx="3" fill={color} fillOpacity="0.12" />
+      <text x="12" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill={color}>
+        TS
+      </text>
+    </svg>
+  );
+}
+
+function MySQLLogo({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
+      <ellipse cx="12" cy="7" rx="8" ry="3" stroke={color} strokeWidth="1.5" />
+      <path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7" stroke={color} strokeWidth="1.5" />
+      <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke={color} strokeWidth="1.2" opacity="0.5" />
+    </svg>
+  );
+}
+
+function APILogo({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke={color} strokeWidth="1.5" />
+      <path d="M7 10h10M7 14h6" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DockerLogo({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="32" height="32" fill={color}>
+      <path d="M21 11h-1.2c-.2-1.6-.8-3-1.7-4.1l-1.1 1.1c.7.9 1.2 2 1.4 3H14V9h-2v2H10V9H8v2H6V9H4v2.1c0 3.4 2.7 6.2 6 6.7V20h2v-2.2c3.3-.5 6-3.3 6-6.7V11z" />
+    </svg>
+  );
+}
+
+function VercelLogo({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="32" height="32" fill={color}>
+      <path d="M12 3L22 21H2L12 3z" />
+    </svg>
+  );
+}
+
+function CloudflareLogo({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
+      <path
+        d="M8 16c-2.2 0-4-1.6-4-3.6C4 10.8 5.4 9 7.2 8.6 7.8 6.2 10 4.5 12.5 4.5c2.8 0 5.1 2 5.7 4.7 2 .3 3.5 2.1 3.5 4.2 0 2.3-1.9 4.1-4.2 4.1H8z"
+        stroke={color}
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+type LogoKey =
+  | "react"
+  | "nextjs"
+  | "typescript"
+  | "nodejs"
+  | "laravel"
+  | "shopify"
+  | "wordpress"
+  | "mysql"
+  | "api"
+  | "github"
+  | "docker"
+  | "vercel"
+  | "cloudflare";
 
 const LOGO_COMPONENTS: Record<LogoKey, React.ComponentType<{ color: string }>> = {
   react: ReactLogo,
   nextjs: NextjsLogo,
+  typescript: TypeScriptLogo,
   nodejs: NodejsLogo,
   laravel: LaravelLogo,
   shopify: ShopifyLogo,
   wordpress: WordPressLogo,
-  figma: FigmaLogo,
+  mysql: MySQLLogo,
+  api: APILogo,
   github: GitHubLogo,
+  docker: DockerLogo,
+  vercel: VercelLogo,
+  cloudflare: CloudflareLogo,
 };
-
-import React from "react";
 
 function TechCard({ name, color, icon }: { name: string; color: string; icon: LogoKey }) {
   const [hovered, setHovered] = useState(false);
@@ -101,22 +177,18 @@ function TechCard({ name, color, icon }: { name: string; color: string; icon: Lo
     <motion.div
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      whileHover={{ y: -6, scale: 1.04 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col items-center gap-3 p-6 rounded-2xl cursor-default"
+      whileHover={{ y: -5, scale: 1.03 }}
+      transition={{ duration: 0.24, ease: POLISH.ease }}
+      className="group relative flex flex-col items-center gap-3 p-6 rounded-2xl cursor-default overflow-hidden"
       style={{
-        background: hovered
-          ? `${color}09`
-          : "rgba(255,255,255,0.7)",
-        border: hovered
-          ? `1px solid ${color}28`
-          : "1px solid rgba(0,0,0,0.06)",
+        ...glassSurface({ accent: color, elevated: hovered, opacity: hovered ? 0.88 : 0.78 }),
+        border: hovered ? `1px solid ${color}28` : undefined,
         boxShadow: hovered
-          ? `0 8px 32px ${color}18, 0 2px 8px rgba(0,0,0,0.04)`
-          : "0 1px 8px rgba(0,0,0,0.03)",
-        transition: "background 0.25s, border 0.25s, box-shadow 0.25s",
+          ? `0 12px 40px ${color}16, 0 4px 16px rgba(13,14,21,0.05), 0 1px 0 rgba(255,255,255,0.97) inset`
+          : undefined,
       }}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Glow behind icon when hovered */}
       {hovered && (
         <div
@@ -147,8 +219,8 @@ function TechCard({ name, color, icon }: { name: string; color: string; icon: Lo
 
 export function TechStack() {
   return (
-    <section className="py-24 px-6">
-      <div className="container mx-auto max-w-7xl">
+    <section className="section-padding">
+      <div className={POLISH.section.container}>
         {/* Crosshair accent row */}
         <div className="relative mb-16">
           {/* Horizontal rule */}
@@ -180,7 +252,7 @@ export function TechStack() {
             style={{ position: "relative" }}
           >
             <p
-              className="text-sm font-medium uppercase tracking-widest mb-3"
+              className={`mb-3 ${POLISH.type.label}`}
               style={{
                 background: "linear-gradient(90deg, #00D4FF, #2563EB, #7C3AED)",
                 WebkitBackgroundClip: "text",
@@ -189,19 +261,16 @@ export function TechStack() {
             >
               Our Tech Stack
             </p>
-            <h2
-              className="text-4xl lg:text-5xl text-[#0D0E15]"
-              style={{ fontWeight: 700 }}
-            >
-              Built With the Best Tools
+            <h2 className={`${POLISH.type.sectionTitle} text-[#0D0E15]`} style={{ fontWeight: 700 }}>
+              Built With Production Tools
             </h2>
-            <p className="text-lg text-[#0D0E15]/50 mt-4 max-w-xl mx-auto">
-              We work with the most trusted technologies — hover each to see the full colour.
+            <p className={`prose-width mx-auto mt-4 ${POLISH.type.sectionSubtitle}`}>
+              Technologies we use to build, deploy, and maintain client software.
             </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
           {TECH_STACK.map((tech, i) => (
             <motion.div
               key={tech.name}

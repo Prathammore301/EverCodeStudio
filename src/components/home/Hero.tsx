@@ -1,184 +1,226 @@
 "use client";
 
+import { useState, useCallback } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import dynamic from "next/dynamic";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Check } from "lucide-react";
 import { ROUTES } from "@/constants/routes";
-import { HeroDashboard } from "./HeroDashboard";
+import { BRAND_GRADIENT } from "@/constants/brand";
+import { POLISH, glassSurface, primaryButtonShadow } from "@/constants/polish";
+import { HeroBackground } from "./HeroBackground";
+import { HeroScrollIndicator } from "./HeroScrollIndicator";
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as const },
+const HeroSoftwareVisualization = dynamic(
+  () => import("./HeroSoftwareVisualization").then((m) => m.HeroSoftwareVisualization),
+  {
+    ssr: false,
+    loading: () => <div className="mt-10 h-[300px] w-full sm:mt-12 sm:h-[400px]" aria-hidden />,
+  },
+);
+
+const TRUST_ITEMS = [
+  "Custom Software",
+  "ERP Systems",
+  "SaaS Products",
+  "POS Solutions",
+  "Built in India",
+] as const;
+
+const TECH_STACK = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Laravel",
+  "Node.js",
+  "Shopify",
+  "Docker",
+  "PostgreSQL",
+  "GitHub",
+  "Vercel",
+] as const;
+
+const fadeUp = (delay = 0, reduceMotion: boolean | null) => ({
+  initial: { opacity: 0, y: reduceMotion ? 0 : 20, filter: reduceMotion ? "none" : "blur(3px)" },
+  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  transition: { duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : delay, ease: POLISH.ease },
 });
 
 export function Hero() {
+  const reduceMotion = useReducedMotion();
+  const [mouse, setMouse] = useState({ x: 0.5, y: 0.5 });
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMouse({
+      x: (e.clientX - rect.left) / rect.width,
+      y: (e.clientY - rect.top) / rect.height,
+    });
+  }, []);
+
+  const parallaxX = (mouse.x - 0.5) * 2;
+  const parallaxY = (mouse.y - 0.5) * 2;
+
   return (
-    <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
-      {/* Ambient glows */}
-      <div
-        className="absolute top-20 -left-40 w-[600px] h-[600px] rounded-full pointer-events-none opacity-[0.18]"
-        style={{
-          background: "radial-gradient(circle, #00D4FF 0%, #2563EB 40%, transparent 70%)",
-          filter: "blur(80px)",
-        }}
-      />
-      <div
-        className="absolute top-40 -right-40 w-[500px] h-[500px] rounded-full pointer-events-none opacity-[0.13]"
-        style={{
-          background: "radial-gradient(circle, #F97316 0%, #EC4899 40%, transparent 70%)",
-          filter: "blur(80px)",
-        }}
-      />
+    <section
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[92px] pb-10 sm:pt-[8.5rem] sm:pb-14"
+      aria-labelledby="hero-heading"
+      onMouseMove={handleMouseMove}
+    >
+      <HeroBackground mouseX={mouse.x} mouseY={mouse.y} />
 
-      <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* ── Left ── */}
-          <div className="flex flex-col gap-7">
-            {/* Badge */}
-            <motion.div {...fadeUp(0.1)} className="flex">
-              <div
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm"
-                style={{
-                  background: "rgba(37,99,235,0.08)",
-                  border: "1px solid rgba(37,99,235,0.18)",
-                }}
-              >
-                <Sparkles size={14} style={{ color: "#7C3AED" }} />
-                <span
-                  className="font-medium"
-                  style={{
-                    background: "linear-gradient(90deg, #2563EB, #7C3AED)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  Premium Digital Agency
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Headline */}
-            <motion.h1
-              {...fadeUp(0.2)}
-              className="text-5xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-tight text-[#0D0E15]"
-              style={{ fontWeight: 800 }}
-            >
-              We Build{" "}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #00D4FF 0%, #2563EB 35%, #7C3AED 65%, #EC4899 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                Digital
-              </span>
-              <br />
-              Products That{" "}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #F97316 0%, #EC4899 50%, #7C3AED 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                Matter
-              </span>
-            </motion.h1>
-
-            {/* Description */}
-            <motion.p
-              {...fadeUp(0.3)}
-              className="text-lg text-[#0D0E15]/55 max-w-xl leading-relaxed"
-            >
-              From enterprise ERP systems to stunning brands — Evercode Studio
-              delivers pixel-perfect engineering and creative work that grows
-              real businesses.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div {...fadeUp(0.4)} className="flex flex-wrap gap-4 items-center">
-              <Link href={ROUTES.portfolio} className="inline-block focus:outline-none">
-                <motion.span
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl px-7 py-3.5 text-base font-semibold text-white"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #00D4FF 0%, #2563EB 35%, #7C3AED 65%, #EC4899 100%)",
-                    boxShadow:
-                      "0 8px 32px rgba(124,58,237,0.35), 0 1px 0 rgba(255,255,255,0.2) inset",
-                  }}
-                >
-                  <motion.div
-                    className="pointer-events-none absolute inset-0"
-                    initial={{ x: "-100%", opacity: 0 }}
-                    whileHover={{ x: "100%", opacity: 1 }}
-                    transition={{ duration: 0.45 }}
-                    style={{
-                      background:
-                        "linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)",
-                      width: "60%",
-                    }}
-                  />
-                  <span className="relative z-10">Explore Our Work</span>
-                  <ArrowRight
-                    size={16}
-                    className="relative z-10 transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </motion.span>
-              </Link>
-
-              <Link href={ROUTES.contact} className="inline-block focus:outline-none">
-                <motion.span
-                  whileHover={{ scale: 1.02, backgroundColor: "rgba(0,0,0,0.04)" }}
-                  whileTap={{ scale: 0.98 }}
-                  className="group inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-base font-medium text-[#0D0E15] transition-colors duration-200"
-                  style={{ border: "1.5px solid rgba(13,14,21,0.14)" }}
-                >
-                  <span>Book a Call</span>
-                  <ArrowRight
-                    size={16}
-                    className="opacity-50 transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </motion.span>
-              </Link>
-            </motion.div>
-
-            {/* Social proof */}
-            <motion.div {...fadeUp(0.5)} className="flex items-center gap-4 pt-2">
-              <div className="flex -space-x-2">
-                {["#00D4FF", "#2563EB", "#7C3AED", "#EC4899"].map((c, i) => (
-                  <div
-                    key={i}
-                    className="w-8 h-8 rounded-full border-2 border-[#F8F9FA] flex items-center justify-center text-white text-xs font-bold"
-                    style={{ background: c, zIndex: 4 - i }}
-                  >
-                    {["A", "B", "C", "D"][i]}
-                  </div>
-                ))}
-              </div>
-              <div>
-                <div className="flex items-center gap-1 mb-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="#F97316">
-                      <path d="M6 0.5l1.545 3.13 3.455.502-2.5 2.437.59 3.44L6 8.385l-3.09 1.624.59-3.44L1 4.132l3.455-.502z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-xs text-[#0D0E15]/48">
-                  Trusted by startups & growing brands worldwide
-                </p>
-              </div>
-            </motion.div>
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-5 text-center sm:px-6">
+        {/* Badge */}
+        <motion.div {...fadeUp(0.04, reduceMotion)} className="flex justify-center">
+          <div
+            className="relative inline-flex items-center gap-2.5 overflow-hidden rounded-full px-4 py-2 text-sm"
+            style={glassSurface({ opacity: 0.82, elevated: true })}
+          >
+            <div className="glass-inner-highlight rounded-full" aria-hidden />
+            <span className="relative h-1.5 w-1.5 rounded-full bg-[#22C55E]" aria-hidden />
+            <span className="relative font-medium tracking-[-0.01em] text-[#0D0E15]/72">
+              Enterprise Software Engineering
+            </span>
           </div>
+        </motion.div>
 
-          {/* ── Right: Premium dashboard preview ── */}
-          <div className="relative">
-            <HeroDashboard />
-          </div>
-        </div>
+        {/* Headline */}
+        <motion.h1
+          id="hero-heading"
+          {...fadeUp(0.1, reduceMotion)}
+          className={`mt-6 max-w-4xl text-balance text-[#0D0E15] sm:mt-7 ${POLISH.type.display}`}
+          style={{ fontWeight: 800 }}
+        >
+          Software That Simplifies
+          <br />
+          <span
+            style={{
+              background: BRAND_GRADIENT,
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
+            Business.
+          </span>
+        </motion.h1>
+
+        {/* Supporting copy */}
+        <motion.p
+          {...fadeUp(0.18, reduceMotion)}
+          className={`prose-width mt-6 sm:mt-7 ${POLISH.type.sectionSubtitle}`}
+        >
+          We design and build custom ERP systems, SaaS platforms, restaurant POS solutions, business
+          applications and high-performance websites that help businesses operate smarter, grow faster
+          and scale with confidence.
+        </motion.p>
+
+        {/* CTAs */}
+        <motion.div
+          {...fadeUp(0.26, reduceMotion)}
+          className="mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:justify-center sm:gap-3.5"
+        >
+          <Link href={ROUTES.contact} className={`w-full sm:w-auto ${POLISH.focusRing}`}>
+            <motion.span
+              whileHover={reduceMotion ? undefined : { scale: 1.025, y: -1 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.975 }}
+              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-7 py-3.5 text-[15px] font-semibold tracking-[-0.01em] text-white sm:inline-flex sm:px-8 sm:py-4"
+              style={{
+                background: BRAND_GRADIENT,
+                boxShadow: primaryButtonShadow(),
+              }}
+              onHoverStart={(e) => {
+                if (!reduceMotion) (e.target as HTMLElement).style.boxShadow = primaryButtonShadow("hover");
+              }}
+              onHoverEnd={(e) => {
+                (e.target as HTMLElement).style.boxShadow = primaryButtonShadow();
+              }}
+            >
+              {!reduceMotion && (
+                <motion.div
+                  className="pointer-events-none absolute inset-0"
+                  initial={{ x: "-100%" }}
+                  whileHover={{ x: "100%" }}
+                  transition={{ duration: 0.55, ease: "easeInOut" }}
+                  style={{
+                    background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent)",
+                    width: "50%",
+                  }}
+                />
+              )}
+              <span className="relative z-10">Start Your Project</span>
+              <ArrowRight
+                size={POLISH.icon.md}
+                strokeWidth={POLISH.icon.stroke}
+                className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </motion.span>
+          </Link>
+
+          <Link href={ROUTES.portfolio} className={`w-full sm:w-auto ${POLISH.focusRing}`}>
+            <motion.span
+              whileHover={reduceMotion ? undefined : { scale: 1.015, y: -1 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.985 }}
+              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-[#0D0E15] sm:inline-flex sm:px-8 sm:py-4"
+              style={glassSurface({ opacity: 0.68 })}
+            >
+              <div className="glass-inner-highlight rounded-xl" aria-hidden />
+              <span className="relative">Explore Our Work</span>
+              <ArrowRight
+                size={POLISH.icon.md}
+                strokeWidth={POLISH.icon.stroke}
+                className="relative opacity-40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-70"
+                aria-hidden
+              />
+            </motion.span>
+          </Link>
+        </motion.div>
+
+        {/* Trust row */}
+        <motion.div
+          {...fadeUp(0.34, reduceMotion)}
+          className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:mt-8 sm:gap-x-6"
+        >
+          {TRUST_ITEMS.map((item) => (
+            <span
+              key={item}
+              className="inline-flex items-center gap-1.5 text-[13px] tracking-[-0.01em] text-[#0D0E15]/52 sm:text-sm"
+            >
+              <Check size={POLISH.icon.sm} className="text-[#22C55E]" strokeWidth={2.5} aria-hidden />
+              {item}
+            </span>
+          ))}
+        </motion.div>
+
+        {/* Business trust */}
+        <motion.p
+          {...fadeUp(0.4, reduceMotion)}
+          className={`prose-width-narrow mt-6 ${POLISH.type.bodyMuted}`}
+        >
+          Trusted by businesses across India and worldwide for custom ERP, SaaS, POS, and web systems.
+        </motion.p>
+
+        {/* Tech pills */}
+        <motion.div
+          {...fadeUp(0.46, reduceMotion)}
+          className="mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-2 sm:mt-6"
+        >
+          {TECH_STACK.map((tech) => (
+            <span
+              key={tech}
+              className="relative overflow-hidden rounded-full px-3 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#0D0E15]/58 sm:text-xs"
+              style={glassSurface({ opacity: 0.72 })}
+            >
+              <div className="glass-inner-highlight rounded-full" aria-hidden />
+              <span className="relative">{tech}</span>
+            </span>
+          ))}
+        </motion.div>
+
+        {/* Ecosystem */}
+        <HeroSoftwareVisualization parallaxX={parallaxX} parallaxY={parallaxY} />
+
+        <HeroScrollIndicator />
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site.config";
 
-const defaultOgImage = `${siteConfig.url}/images/evercode-logo.png`;
+const defaultOgImage = `${siteConfig.url}/images/evercode-logo.svg`;
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

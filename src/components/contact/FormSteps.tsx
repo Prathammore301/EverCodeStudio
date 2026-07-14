@@ -10,10 +10,10 @@ import {
   INQUIRY_TYPES, SERVICE_CHIPS, PRIORITY_OPTIONS, TIMELINE_OPTIONS,
   BUDGET_MARKS, COMM_OPTIONS,
 } from "@/data/contact";
+import { POLISH } from "@/constants/polish";
 
 /* ─── Brand tokens ─────────────────────────── */
 const GRAD = "linear-gradient(135deg, #00D4FF 0%, #2563EB 35%, #7C3AED 65%, #EC4899 100%)";
-const GRAD_HOVER = "linear-gradient(135deg, #00D4FF 0%, #2563EB 25%, #7C3AED 55%, #F97316 100%)";
 
 /* ─── Input with animated gradient focus border ─── */
 function GradInput({
@@ -73,8 +73,13 @@ function GradInput({
           autoComplete={autoComplete}
           aria-invalid={!!error}
           aria-describedby={error ? `${fieldId}-err` : undefined}
-          className="w-full rounded-[11px] px-4 py-3 text-sm text-[#0D0E15] placeholder:text-[#0D0E15]/32 focus:outline-none"
-          style={{ background: "#ffffff", lineHeight: "1.5" }}
+          className="w-full rounded-[11px] px-4 py-3.5 text-sm text-[#0D0E15] placeholder:text-[#0D0E15]/32 focus:outline-none"
+          style={{
+            background: "rgba(255,255,255,0.92)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            lineHeight: "1.5",
+          }}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onChange={(e) => onChange(e.target.value)}
@@ -136,8 +141,13 @@ function GradTextarea({
           required={required}
           rows={4}
           aria-invalid={!!error}
-          className="w-full rounded-[11px] px-4 py-3 text-sm text-[#0D0E15] placeholder:text-[#0D0E15]/32 focus:outline-none resize-none"
-          style={{ background: "#ffffff", lineHeight: "1.65" }}
+          className="w-full rounded-[11px] px-4 py-3.5 text-sm text-[#0D0E15] placeholder:text-[#0D0E15]/32 focus:outline-none resize-none"
+          style={{
+            background: "rgba(255,255,255,0.92)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            lineHeight: "1.65",
+          }}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onChange={(e) => onChange(e.target.value)}
@@ -628,7 +638,7 @@ function Step2({
         <p className="text-sm text-[#0D0E15]/48">The more detail you share, the better we can prepare.</p>
       </div>
       <GradInput
-        label="Project Name" placeholder="e.g. Acme Corp Rebrand, NexaERP System…"
+        label="Project Name" placeholder="e.g. Construction ERP, EverPOS rollout, company website"
         required value={projectName} onChange={setProjectName} error={errors.projectName}
       />
       <GradTextarea
@@ -673,11 +683,11 @@ function Step3({
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <GradInput label="Full Name" placeholder="Jane Smith" required value={name} onChange={setName} error={errors.name} autoComplete="name" />
-        <GradInput label="Company" placeholder="Acme Corp" value={company} onChange={setCompany} autoComplete="organization" />
+        <GradInput label="Full Name" placeholder="Your full name" required value={name} onChange={setName} error={errors.name} autoComplete="name" />
+        <GradInput label="Company" placeholder="Your company name" value={company} onChange={setCompany} autoComplete="organization" />
       </div>
-      <GradInput label="Email Address" type="email" placeholder="jane@company.com" required value={email} onChange={setEmail} error={errors.email} autoComplete="email" />
-      <GradInput label="Phone / WhatsApp" type="tel" placeholder="+91 98765 43210" value={phone} onChange={setPhone} autoComplete="tel" />
+      <GradInput label="Email Address" type="email" placeholder="you@company.com" required value={email} onChange={setEmail} error={errors.email} autoComplete="email" />
+      <GradInput label="Phone / WhatsApp" type="tel" placeholder="+91 90169 56789" value={phone} onChange={setPhone} autoComplete="tel" />
       <CommSelector selected={commPref} onSelect={setCommPref} />
       <FileUpload files={files} onAdd={addFiles} onRemove={(i) => setFiles(files.filter((_, idx) => idx !== i))} />
 
@@ -769,8 +779,8 @@ function SuccessScreen({ name }: { name: string }) {
           {name ? `You're all set, ${name.split(" ")[0]}!` : "Brief received!"}
         </h3>
         <p className="text-sm text-[#0D0E15]/55 max-w-xs leading-relaxed">
-          We've received your project brief and will respond within{" "}
-          <strong className="text-[#0D0E15]/75">24 hours</strong> with a tailored strategy and quote.
+          Your project brief has been sent to our team. We&apos;ll review it and respond within{" "}
+          <strong className="text-[#0D0E15]/75">one business day</strong> with next steps.
         </p>
       </div>
 
@@ -779,7 +789,7 @@ function SuccessScreen({ name }: { name: string }) {
         style={{ background: "rgba(0,212,255,0.06)", border: "1px solid rgba(0,212,255,0.22)", color: "#2563EB" }}
       >
         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#00D4FF" }} />
-        Check your email — a confirmation is on its way
+        Questions? Email hello@evercodestudio.com
       </div>
     </motion.div>
   );
@@ -867,7 +877,11 @@ export function MultiStepForm() {
   function toggleService(id: string) {
     setSelectedServices((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
       return next;
     });
   }
@@ -898,11 +912,35 @@ export function MultiStepForm() {
     if (Object.keys(err).length) { setErrors(err); return; }
 
     setStatus("loading");
-    // Simulate API call
-    await new Promise((r) => setTimeout(r, 2000));
-    // 95% success rate simulation
-    if (Math.random() > 0.05) setStatus("success");
-    else setStatus("error");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          inquiryType,
+          services: Array.from(selectedServices),
+          priority,
+          projectName,
+          description,
+          budget,
+          timeline,
+          name,
+          email,
+          phone,
+          company,
+          commPref,
+        }),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? "Submission failed");
+      }
+
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   }
 
   // Special screens
@@ -958,7 +996,7 @@ export function MultiStepForm() {
             onClick={() => { setErrors({}); setStep((s) => s - 1); }}
             whileHover={{ x: -2 }}
             whileTap={{ scale: 0.96 }}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium text-[#0D0E15]/55 hover:text-[#0D0E15] hover:bg-black/5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+            className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium text-[#0D0E15]/55 hover:text-[#0D0E15] hover:bg-black/5 transition-all duration-200 ${POLISH.focusRing}`}
             style={{ border: "1px solid rgba(0,0,0,0.08)" }}
           >
             <ChevronLeft size={15} /> Back
@@ -974,7 +1012,7 @@ export function MultiStepForm() {
             disabled={!canProceed()}
             whileHover={canProceed() ? { scale: 1.03 } : {}}
             whileTap={canProceed() ? { scale: 0.97 } : {}}
-            className="relative flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm font-semibold text-white overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 transition-all duration-300"
+            className={`relative flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm font-semibold text-white overflow-hidden transition-all duration-300 ${POLISH.focusRing}`}
             style={{
               background: canProceed() ? GRAD : "rgba(0,0,0,0.08)",
               color: canProceed() ? "#fff" : "rgba(13,14,21,0.3)",
@@ -1002,7 +1040,7 @@ export function MultiStepForm() {
             disabled={!canProceed()}
             whileHover={canProceed() ? { scale: 1.03 } : {}}
             whileTap={canProceed() ? { scale: 0.97 } : {}}
-            className="relative flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm font-semibold text-white overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 transition-all duration-300"
+            className={`relative flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm font-semibold text-white overflow-hidden transition-all duration-300 ${POLISH.focusRing}`}
             style={{
               background: canProceed() ? GRAD : "rgba(0,0,0,0.08)",
               color: canProceed() ? "#fff" : "rgba(13,14,21,0.3)",

@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Services",
   description:
-    "Explore Evercode Studio services including ERP development, custom software, web development, Shopify, WordPress, UI/UX design, branding, and video production.",
+    "Software engineering services including enterprise ERP, custom software, SaaS development, restaurant POS, web applications, Shopify, API integration, and maintenance.",
   path: "/services",
 });
 

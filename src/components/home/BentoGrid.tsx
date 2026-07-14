@@ -4,22 +4,21 @@ import { motion } from "motion/react";
 import {
   Database,
   Code2,
+  Cloud,
+  UtensilsCrossed,
   Globe,
+  Layout,
   ShoppingBag,
-  FileCode,
-  Palette,
-  Figma,
-  PenTool,
-  Image,
-  Video,
+  Plug,
+  Wrench,
 } from "lucide-react";
 
 const services = [
   {
     Icon: Database,
-    title: "ERP Development",
+    title: "Enterprise ERP Development",
     description:
-      "Custom enterprise resource planning systems that unify your operations, finance, inventory, and HR into one intelligent platform built to scale.",
+      "Custom ERP platforms that unify operations, finance, inventory, and reporting into one system built for your workflows.",
     iconColor: "#00D4FF",
     bgColor: "rgba(0, 212, 255, 0.07)",
     borderColor: "rgba(0, 212, 255, 0.2)",
@@ -28,101 +27,90 @@ const services = [
   },
   {
     Icon: Code2,
-    title: "Custom Software",
+    title: "Custom Software Development",
     description:
-      "Bespoke web and mobile applications engineered from first principles — from lean MVPs to complex production-grade platforms.",
+      "Purpose-built applications for internal teams, client portals, and operational workflows — from MVP to production.",
     iconColor: "#7C3AED",
     bgColor: "rgba(124, 58, 237, 0.07)",
     borderColor: "rgba(124, 58, 237, 0.2)",
-    tag: "Dev",
+    tag: "Software",
+    span: "",
+  },
+  {
+    Icon: Cloud,
+    title: "SaaS Product Development",
+    description:
+      "Multi-tenant SaaS platforms with authentication, billing readiness, and architecture designed for ongoing product growth.",
+    iconColor: "#2563EB",
+    bgColor: "rgba(37, 99, 235, 0.07)",
+    borderColor: "rgba(37, 99, 235, 0.2)",
+    tag: "SaaS",
+    span: "",
+  },
+  {
+    Icon: UtensilsCrossed,
+    title: "Restaurant POS Systems",
+    description:
+      "Billing, kitchen orders, inventory, and outlet reporting in a tablet-first POS built for restaurants and food businesses.",
+    iconColor: "#EC4899",
+    bgColor: "rgba(236, 72, 153, 0.07)",
+    borderColor: "rgba(236, 72, 153, 0.2)",
+    tag: "POS",
     span: "",
   },
   {
     Icon: Globe,
-    title: "Web Development",
+    title: "Web Application Development",
     description:
-      "Fast, accessible, SEO-optimised websites and web apps built with React, Next.js and the modern stack — scored 95+ on Core Web Vitals.",
+      "Secure, maintainable web applications using React and Next.js — structured for daily business use and future expansion.",
     iconColor: "#2563EB",
     bgColor: "rgba(37, 99, 235, 0.07)",
     borderColor: "rgba(37, 99, 235, 0.2)",
-    tag: "Web",
+    tag: "Web App",
+    span: "",
+  },
+  {
+    Icon: Layout,
+    title: "Business Website Development",
+    description:
+      "Professional company websites with clear service pages, contact flows, and content structure that supports enquiries.",
+    iconColor: "#7C3AED",
+    bgColor: "rgba(124, 58, 237, 0.07)",
+    borderColor: "rgba(124, 58, 237, 0.2)",
+    tag: "Website",
     span: "",
   },
   {
     Icon: ShoppingBag,
     title: "Shopify Development",
     description:
-      "High-converting Shopify 2.0 stores — custom themes, private apps, subscription flows, and checkout extensions that drive revenue.",
+      "Custom Shopify storefronts, theme work, and integrations for brands that need a dependable e-commerce foundation.",
     iconColor: "#22C55E",
     bgColor: "rgba(34, 197, 94, 0.07)",
     borderColor: "rgba(34, 197, 94, 0.22)",
-    tag: "eCommerce",
+    tag: "Shopify",
     span: "",
   },
   {
-    Icon: FileCode,
-    title: "WordPress Development",
+    Icon: Plug,
+    title: "API Development & Integration",
     description:
-      "Custom themes, Gutenberg blocks, and WooCommerce stores that are performant, secure, and effortless for editors to manage.",
-    iconColor: "#2563EB",
-    bgColor: "rgba(37, 99, 235, 0.06)",
-    borderColor: "rgba(37, 99, 235, 0.18)",
-    tag: "CMS",
-    span: "",
-  },
-  {
-    Icon: Palette,
-    title: "UI/UX Design",
-    description:
-      "Research-driven product design — user flows, wireframes, interactive Figma prototypes, and complete design systems.",
-    iconColor: "#EC4899",
-    bgColor: "rgba(236, 72, 153, 0.07)",
-    borderColor: "rgba(236, 72, 153, 0.2)",
-    tag: "Design",
-    span: "",
-  },
-  {
-    Icon: Figma,
-    title: "Brand Identity",
-    description:
-      "Strategy-first brand systems — positioning, visual identity, colour, typography, tone of voice, and comprehensive brand guidelines.",
-    iconColor: "#7C3AED",
-    bgColor: "rgba(124, 58, 237, 0.07)",
-    borderColor: "rgba(124, 58, 237, 0.2)",
-    tag: "Brand",
-    span: "",
-  },
-  {
-    Icon: PenTool,
-    title: "Logo Design",
-    description:
-      "Iconic logo marks crafted with intent — primary, wordmark, monogram, and animated SVG variants for every context.",
+      "REST APIs and system integrations that connect your software with payments, CRMs, and third-party platforms.",
     iconColor: "#F97316",
     bgColor: "rgba(249, 115, 22, 0.07)",
     borderColor: "rgba(249, 115, 22, 0.2)",
-    tag: "Identity",
+    tag: "API",
     span: "",
   },
   {
-    Icon: Image,
-    title: "Social Media Design",
+    Icon: Wrench,
+    title: "Software Maintenance & Support",
     description:
-      "Consistent, scroll-stopping content — branded templates, reel covers, carousels, and animated stories that grow your audience.",
-    iconColor: "#EC4899",
-    bgColor: "rgba(236, 72, 153, 0.07)",
-    borderColor: "rgba(236, 72, 153, 0.2)",
-    tag: "Social",
-    span: "",
-  },
-  {
-    Icon: Video,
-    title: "Video Editing",
-    description:
-      "Brand films, product demos, social reels, and motion graphics — colour-graded and sound-designed to perfection.",
-    iconColor: "#F97316",
-    bgColor: "rgba(249, 115, 22, 0.07)",
-    borderColor: "rgba(249, 115, 22, 0.2)",
-    tag: "Motion",
+      "Post-launch support, bug fixes, security updates, and incremental improvements for production systems.",
+    iconColor: "#00D4FF",
+    bgColor: "rgba(0, 212, 255, 0.07)",
+    borderColor: "rgba(0, 212, 255, 0.2)",
+    tag: "Support",
     span: "lg:col-span-2",
   },
 ];
@@ -147,30 +135,30 @@ function ServiceCard({
         ease: [0.16, 1, 0.3, 1],
       }}
       whileHover={{ y: -5, transition: { duration: 0.22 } }}
-      className={`group relative rounded-2xl p-6 flex flex-col gap-4 overflow-hidden ${service.span}`}
+      className={`group relative flex flex-col gap-4 overflow-hidden rounded-2xl p-6 ${service.span}`}
       style={{
-        background: service.bgColor,
+        background: "rgba(255,255,255,0.72)",
         border: `1px solid ${service.borderColor}`,
-        boxShadow: "0 2px 16px rgba(0,0,0,0.04)",
+        boxShadow: "0 4px 24px rgba(13,14,21,0.05), 0 1px 0 rgba(255,255,255,0.97) inset",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
       }}
     >
-      {/* Hover shimmer */}
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background: `radial-gradient(ellipse at 50% -10%, ${service.bgColor.replace("0.07", "0.22")} 0%, transparent 65%)`,
         }}
       />
-      {/* Hover border glow */}
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none rounded-2xl"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-400 group-hover:opacity-100"
         style={{ border: `1.5px solid ${service.borderColor.replace("0.2", "0.4")}` }}
       />
 
-      {/* Top row: icon + tag */}
       <div className="flex items-start justify-between gap-3">
         <div
-          className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+          className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-110"
           style={{
             background: service.bgColor.replace("0.07", "0.16"),
             border: `1px solid ${service.borderColor}`,
@@ -180,7 +168,7 @@ function ServiceCard({
         </div>
 
         <span
-          className="px-2.5 py-1 rounded-full text-xs font-medium flex-shrink-0"
+          className="flex-shrink-0 rounded-full px-2.5 py-1 text-xs font-medium"
           style={{
             background: service.bgColor.replace("0.07", "0.14"),
             border: `1px solid ${service.borderColor}`,
@@ -191,17 +179,15 @@ function ServiceCard({
         </span>
       </div>
 
-      {/* Text */}
       <div className="flex flex-col gap-2">
-        <h3 className="font-semibold text-[#0D0E15] leading-snug">{service.title}</h3>
-        <p className="text-sm text-[#0D0E15]/55 leading-relaxed">{service.description}</p>
+        <h3 className="leading-snug font-semibold text-[#0D0E15]">{service.title}</h3>
+        <p className="text-sm leading-relaxed text-[#0D0E15]/55">{service.description}</p>
       </div>
 
-      {/* Bottom accent line */}
       <div
-        className="absolute bottom-0 left-6 right-6 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
+        className="absolute right-6 bottom-0 left-6 h-px rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `linear-gradient(90deg, transparent, ${service.borderColor.replace("0.2","0.5")}, transparent)`,
+          background: `linear-gradient(90deg, transparent, ${service.borderColor.replace("0.2", "0.5")}, transparent)`,
         }}
       />
     </motion.div>
@@ -210,39 +196,37 @@ function ServiceCard({
 
 export function BentoGrid() {
   return (
-    <section id="services" className="py-24 px-6">
+    <section id="services" className="section-padding">
       <div className="container mx-auto max-w-7xl">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-14 text-center sm:mb-16"
         >
           <p
-            className="text-xs font-semibold mb-4 uppercase tracking-[0.18em]"
+            className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{
               background: "linear-gradient(90deg, #00D4FF, #2563EB, #7C3AED)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
           >
-            What We Do
+            What We Build
           </p>
           <h2
-            className="text-4xl lg:text-5xl text-[#0D0E15] mb-5 tracking-tight"
+            className="mb-5 text-3xl leading-[1.12] tracking-[-0.02em] text-[#0D0E15] sm:text-4xl lg:text-[2.75rem]"
             style={{ fontWeight: 800 }}
           >
-            Full-Spectrum Digital Services
+            Software Engineering Services
           </h2>
-          <p className="text-lg text-[#0D0E15]/50 max-w-2xl mx-auto leading-relaxed">
-            Everything you need to build, launch, and grow your digital presence — under one roof.
+          <p className="prose-width mx-auto text-base leading-relaxed text-[#0D0E15]/52 sm:text-lg sm:leading-[1.65]">
+            ERP, SaaS, POS, web applications, and business websites — built as production systems, not templates.
           </p>
         </motion.div>
 
-        {/* Bento grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
             <ServiceCard key={service.title} service={service} index={i} />
           ))}

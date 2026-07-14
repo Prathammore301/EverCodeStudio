@@ -2,7 +2,8 @@
 
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
-import { Search, Lightbulb, Palette, Code2, CheckCircle, Rocket, HeartHandshake } from "lucide-react";
+import { Search, Lightbulb, Layers, Code2, CheckCircle, Rocket, HeartHandshake } from "lucide-react";
+import { POLISH, glassSurface } from "@/constants/polish";
 
 const steps = [
   {
@@ -10,7 +11,7 @@ const steps = [
     Icon: Search,
     title: "Discover",
     description:
-      "We deep-dive into your business goals, audience, and competitive landscape. Every great product starts with ruthless clarity.",
+      "We review your workflows, data sources, and business goals. Every project starts with clarity on what the software must solve.",
     color: "#00D4FF",
     color2: "#2563EB",
   },
@@ -19,16 +20,16 @@ const steps = [
     Icon: Lightbulb,
     title: "Strategy",
     description:
-      "We map out the full scope — tech stack, architecture, timeline, and success metrics — before a single pixel is designed.",
+      "We define scope, architecture, timeline, and delivery milestones before development begins — so expectations stay aligned.",
     color: "#2563EB",
     color2: "#7C3AED",
   },
   {
     step: "03",
-    Icon: Palette,
-    title: "Design",
+    Icon: Layers,
+    title: "Architecture",
     description:
-      "Pixel-perfect wireframes and high-fidelity prototypes that align brand identity with a delightful user experience.",
+      "System design, database structure, API contracts, and technical specifications are documented before code is written.",
     color: "#7C3AED",
     color2: "#EC4899",
   },
@@ -37,7 +38,7 @@ const steps = [
     Icon: Code2,
     title: "Development",
     description:
-      "Clean, scalable code written by engineers who care — with full documentation, code reviews, and daily progress updates.",
+      "Production code with documentation, code reviews, and staging environments — built for maintainability, not shortcuts.",
     color: "#EC4899",
     color2: "#F97316",
   },
@@ -82,12 +83,9 @@ function StepCard({ step, index }: { step: (typeof steps)[0]; index: number }) {
       transition={{ duration: 0.55, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -5, transition: { duration: 0.22 } }}
       className="group relative flex flex-col gap-4 p-6 rounded-2xl"
-      style={{
-        background: "#ffffff",
-        border: "1px solid rgba(0,0,0,0.06)",
-        boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
-      }}
+      style={glassSurface({ accent: step.color, opacity: 0.82 })}
     >
+      <div className="glass-inner-highlight rounded-2xl" aria-hidden />
       {/* Hover border */}
       <div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-350 pointer-events-none"
@@ -103,7 +101,7 @@ function StepCard({ step, index }: { step: (typeof steps)[0]; index: number }) {
             border: `1px solid ${step.color}28`,
           }}
         >
-          <step.Icon size={22} style={{ color: step.color }} />
+          <step.Icon size={POLISH.icon.lg} style={{ color: step.color }} />
         </div>
         <span
           className="text-4xl font-black tracking-tighter opacity-[0.09] group-hover:opacity-[0.14] transition-opacity duration-300"
@@ -137,7 +135,7 @@ function StepCard({ step, index }: { step: (typeof steps)[0]; index: number }) {
 
 export function Process() {
   return (
-    <section id="about" className="py-24 px-6">
+    <section id="about" className="section-padding">
       <div className="container mx-auto max-w-7xl">
         {/* Header */}
         <motion.div
@@ -148,7 +146,7 @@ export function Process() {
           className="text-center mb-16"
         >
           <p
-            className="text-xs font-semibold mb-4 uppercase tracking-[0.18em]"
+            className={`mb-4 ${POLISH.type.label}`}
             style={{
               background: "linear-gradient(90deg, #F97316, #EC4899, #7C3AED)",
               WebkitBackgroundClip: "text",
@@ -157,15 +155,11 @@ export function Process() {
           >
             How We Work
           </p>
-          <h2
-            className="text-4xl lg:text-5xl text-[#0D0E15] mb-5 tracking-tight"
-            style={{ fontWeight: 800 }}
-          >
-            A Process Built for Results
+          <h2 className={`${POLISH.type.sectionTitle} text-[#0D0E15] mb-5`} style={{ fontWeight: 800 }}>
+            A Process Built for Delivery
           </h2>
-          <p className="text-lg text-[#0D0E15]/50 max-w-2xl mx-auto leading-relaxed">
-            Seven disciplined phases that take your idea from concept to a
-            high-performing, supported digital product.
+          <p className={`prose-width mx-auto ${POLISH.type.sectionSubtitle}`}>
+            Seven phases from discovery through launch and support — structured for software projects with clear scope and accountability.
           </p>
         </motion.div>
 
